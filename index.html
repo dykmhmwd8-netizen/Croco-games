@@ -6,37 +6,53 @@
 <title>Dark Gaming</title>
 <script src="https://telegram.org"></script>
 <style>
-  :root { --accent: #10b981; --bg: #0b0e11; --card: #151a21; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, sans-serif; }
-  body { background: var(--bg); color: #fff; padding-bottom: 30px; }
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; background: #12161c; border-bottom: 1px solid #222831; position: sticky; top: 0; z-index: 50; }
-  .bal-box { background: #1c222b; border: 1px solid #2c3542; padding: 6px 14px; border-radius: 20px; font-weight: bold; color: #facc15; font-size: 14px; }
+  :root { --accent: #10b981; --glow: rgba(16,185,129,0.35); --bg: #0b0e11; --card: #151a21; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: var(--bg); color: #fff; padding-bottom: 25px; overflow-x: hidden; }
+  .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #12161c; border-bottom: 1px solid #1f2630; position: sticky; top: 0; z-index: 50; }
+  .bal-box { background: #1a2029; border: 1px solid #2b3442; padding: 6px 14px; border-radius: 20px; font-weight: bold; color: #facc15; font-size: 14px; display: flex; align-items: center; gap: 5px; }
   .user-box { display: flex; align-items: center; gap: 8px; text-align: left; }
-  .avatar { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: bold; background: #1c222b; }
-  .tabs { display: flex; gap: 10px; padding: 12px 15px; background: #0f1318; }
-  .tab-btn { flex: 1; padding: 11px; border-radius: 25px; border: 1px solid #262e38; background: #151a21; color: #9ca3af; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
-  .tab-btn.active-croco { background: #10b981; color: #000; border-color: #10b981; box-shadow: 0 0 12px rgba(16,185,129,0.4); }
-  .tab-btn.active-tesla { background: #f59e0b; color: #000; border-color: #f59e0b; box-shadow: 0 0 12px rgba(245,158,11,0.4); }
+  .avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: bold; background: #1a2029; color: var(--accent); }
+  .slider { position: relative; margin: 12px 14px; border-radius: 16px; overflow: hidden; height: 145px; border: 1px solid #252d38; }
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; opacity: 0; transition: opacity 0.6s; background-size: cover; background-position: center; }
+  .slide.active { opacity: 1; }
+  .dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+  .dot.active { width: 18px; border-radius: 4px; background: #facc15; }
+  .tabs { display: flex; gap: 10px; padding: 6px 14px 12px; position: sticky; top: 57px; background: rgba(11,14,17,0.92); backdrop-filter: blur(8px); z-index: 40; }
+  .tab-btn { flex: 1; padding: 11px; border-radius: 25px; border: 1px solid #262e38; background: #151a21; color: #9ca3af; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: 0.2s; }
+  .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 15px var(--glow); }
 </style>
 </head>
 <body>
 <style>
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 10px 15px; }
-  .card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid #222933; display: flex; flex-direction: column; }
-  .poster { width: 100%; height: 135px; object-fit: cover; background: #1e2530; display: block; }
-  .c-body { padding: 10px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .g-title { font-size: 14px; font-weight: bold; margin-bottom: 4px; color: #fff; }
-  .g-prov { font-size: 11px; color: #9ca3af; margin-bottom: 6px; }
-  .rtp { display: inline-block; background: #1c242e; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; padding: 2px 8px; border-radius: 6px; margin-bottom: 10px; }
+  .feat-card { margin: 0 14px 14px; background: var(--card); border-radius: 16px; border: 1px solid #262f3b; overflow: hidden; }
+  .feat-img { height: 155px; background-size: cover; background-position: center; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; }
+  .feat-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #151a21 5%, transparent 75%); }
+  .feat-info { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
+  .feat-btns { display: flex; gap: 8px; padding: 10px 12px 12px; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px; }
+  .card { background: var(--card); border-radius: 15px; overflow: hidden; border: 1px solid #222933; display: flex; flex-direction: column; position: relative; }
+  .p-wrap { position: relative; width: 100%; height: 140px; background: #1c222b; overflow: hidden; }
+  .poster { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .badges { position: absolute; top: 7px; left: 7px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
+  .bdg { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .b-new { background: #0284c7; color: #fff; }
+  .b-hot { background: #dc2626; color: #fff; }
+  .b-old { background: #b45309; color: #fef3c7; }
+  .b-bon { background: #7c3aed; color: #fff; }
+  .c-body { padding: 10px 8px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+  .g-title { font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 3px; }
+  .g-prov { font-size: 11px; color: #8b95a5; margin-bottom: 7px; }
+  .rtp { display: inline-block; background: #19212c; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: bold; padding: 2px 9px; border-radius: 6px; margin-bottom: 10px; }
   .btns { display: flex; gap: 6px; }
-  .b-demo { flex: 1; background: #232a34; color: #d1d5db; border: none; padding: 7px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-  .b-play { flex: 1; background: var(--accent); color: #000; font-weight: bold; border: none; padding: 7px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; }
+  .b-demo { flex: 1; background: #232a35; color: #d1d5db; border: 1px solid #323b49; padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; }
+  .b-play { flex: 1; background: var(--accent); color: #000; font-weight: 900; border: none; padding: 8px 4px; border-radius: 9px; font-size: 12px; cursor: pointer; }
   #modal { display: none; position: fixed; inset: 0; background: #000; z-index: 999; flex-direction: column; }
   .m-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #12161c; border-bottom: 1px solid #222; }
   .m-close { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
   iframe { width: 100%; flex: 1; border: none; }
 </style>
-
 <div class="header">
   <div class="bal-box">💰 <span id="u-bal">0</span> ل.س</div>
   <div class="user-box">
@@ -48,11 +64,32 @@
   </div>
 </div>
 
-<div class="tabs">
-  <button class="tab-btn active-croco" id="btn-croco" onclick="setTab('Croco')">Croco 🟢</button>
-  <button class="tab-btn" id="btn-tesla" onclick="setTab('Tesla')">Tesla 🟡</button>
+<div class="slider" id="slider">
+  <div class="slide active" style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#064e3b);">
+    <div style="font-size:26px;font-weight:900;color:#facc15;text-shadow:0 2px 10px rgba(0,0,0,0.8);">10% • 10% • 10%</div>
+    <div style="font-size:13px;color:#e2e8f0;margin-top:4px;">بونص شحن • إحالات الأصدقاء • استرداد 3 صباحاً</div>
+  </div>
+  <div class="slide" style="background:linear-gradient(135deg,#831843,#db2777,#f472b6);">
+    <div style="font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 8px #000;">SWEET BONANZA</div>
+    <div style="font-size:12px;color:#fce7f3;margin-top:4px;">مضاعفات تصل إلى 100x في كل لفة</div>
+  </div>
+  <div class="slide" style="background:linear-gradient(135deg,#4c1d95,#7c3aed,#d97706);">
+    <div style="font-size:24px;font-weight:900;color:#fde047;text-shadow:0 2px 8px #000;">GOLDEN TREE</div>
+    <div style="font-size:12px;color:#fef3c7;margin-top:4px;">اربح الجائزة الكبرى مع شجرة الذهب</div>
+  </div>
+  <div class="dots">
+    <div class="dot active" id="d0"></div>
+    <div class="dot" id="d1"></div>
+    <div class="dot" id="d2"></div>
+  </div>
 </div>
 
+<div class="tabs">
+  <button class="tab-btn active" id="btn-croco" onclick="setTab('Croco')">Croco <span style="color:#10b981;">●</span></button>
+  <button class="tab-btn" id="btn-tesla" onclick="setTab('Tesla')">Tesla <span style="color:#f59e0b;">●</span></button>
+</div>
+
+<div id="featured-box"></div>
 <div class="grid" id="games-grid"></div>
 
 <div id="modal">
@@ -78,55 +115,125 @@
   document.getElementById('u-name').innerText = fname;
   document.getElementById('u-av').innerText = fname.charAt(0).toUpperCase();
 
-  const games = [
-    { p: 'Tesla', n: 'Gates of Olympus', rtp: '96.50%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Sweet Bonanza', rtp: '96.00%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Sugar Rush', rtp: '96.50%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Aviator', rtp: '97.00%', url: 'https://spribe.io' },
-    { p: 'Tesla', n: 'Burning Hot', rtp: '96.45%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Golden Tree', rtp: '98.14%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Crystal', rtp: '96.50%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Swirly Spin', rtp: '97.25%', url: 'https://pragmaticplay.net' },
-    { p: 'Tesla', n: 'Uncrossable Rush', rtp: '96.00%', url: 'https://spribe.io' }
+  let sIdx = 0;
+  setInterval(() => {
+    document.querySelectorAll('.slide').forEach((el, i) => el.classList.toggle('active', i === sIdx));
+    document.querySelectorAll('.dot').forEach((el, i) => el.classList.toggle('active', i === sIdx));
+    sIdx = (sIdx + 1) % 3;
+  }, 3500);
+
+  const P = 'https://pragmaticplay.net';
+  const S = 'https://spribe.io';
+
+  const teslaList = [
+    { n: 'Sweet Bonanza', rtp: '96%', b: [], c: 'db2777,f472b6', u: P + 'vs20fruitsw', feat: true },
+    { n: 'Burning Hot', rtp: '96.45%', b: ['OLD BUT GOLD'], c: '991b1b,ea580c', u: P + 'vs5hotburn' },
+    { n: 'Swirly Spin', rtp: '97.25%', b: ['OLD BUT GOLD'], c: '065f46,10b981', u: P + 'vs20swirly' },
+    { n: 'Crystal', rtp: '96.50%', b: ['NEW', 'HOT'], c: '7e22ce,ec4899', u: P + 'vs20starlight' },
+    { n: 'Uncrossable Rush', rtp: '96.00%', b: [], c: '1d4ed8,3b82f6', u: S + 'mines?currency=USD&lang=EN' },
+    { n: 'Gates of Olympus', rtp: '96.50%', b: ['NEW', 'HOT'], c: 'b45309,f59e0b', u: P + 'vs20olympgate' },
+    { n: 'Sugar Rush', rtp: '96.50%', b: ['NEW', 'HOT'], c: 'be185d,f43f5e', u: P + 'vs20sugarrush' },
+    { n: 'Golden Tree', rtp: '98.14%', b: [], c: '854d0e,eab308', u: P + 'vs20goldtree' },
+    { n: 'Aviator', rtp: '97.00%', b: [], c: '7f1d1d,dc2626', u: S + 'aviator?currency=USD&lang=EN', noDemo: true },
+    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: ['BONUS'], c: '581c87,9333ea', u: P + 'vs20goldtree', noRtp: true },
+    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: ['BONUS'], c: '713f12,ca8a04', u: P + 'vs20goldtree', noRtp: true }
   ];
-  const crocoGames = [
-    { p: 'Croco', n: 'Gold of Olympus', rtp: '96.02%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Chop Chop', rtp: '96.50%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Pinball Striker 20000x', rtp: '96.40%', url: 'https://spribe.io' },
-    { p: 'Croco', n: 'Ganesha Golden Wheel', rtp: '96.72%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Deadliest Sea', rtp: '96.40%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'John Wild', rtp: '96.30%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Torture Block', rtp: '96.54%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'WUKONG', rtp: '95.98%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Rhino Robbery', rtp: '96.73%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'StarShine Princess', rtp: '95.97%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Dragon Quest', rtp: '96.40%', url: 'https://pragmaticplay.net' },
-    { p: 'Croco', n: 'Candy Fiesta 1000', rtp: '96.53%', url: 'https://pragmaticplay.net' }
+  const crocoList = [
+    { n: 'Gold of Olympus', rtp: '96.02%', b: [], c: '78350f,d97706', u: P + 'vs20olympx', feat: true },
+    { n: 'Chop Chop', rtp: '96.50%', b: ['NEW'], c: '991b1b,ef4444', u: P + 'vs20chickdrop' },
+    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: ['NEW'], c: '1e3a8a,10b981', u: S + 'plinko?currency=USD&lang=EN' },
+    { n: 'Tim & Larry', rtp: '96.91%', b: [], c: '0369a1,38bdf8', u: P + 'vs20catfather' },
+    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: ['NEW'], c: '92400e,f59e0b', u: P + 'vs20ganesha' },
+    { n: 'Cursed Clown', rtp: '97.08%', b: [], c: '18181b,dc2626', u: P + 'vs20clown' },
+    { n: 'Super Waldo', rtp: '96.99%', b: [], c: 'b91c1c,facc15', u: P + 'vs20superx' },
+    { n: 'StarShine Princess', rtp: '95.97%', b: [], c: '9d174d,f472b6', u: P + 'vs20starlightx' },
+    { n: 'Rhino Robbery', rtp: '96.73%', b: [], c: '065f46,eab308', u: P + 'vs20rhino' },
+    { n: 'Star Wins', rtp: '96.28%', b: [], c: '312e81,6366f1', u: P + 'vs20starz' },
+    { n: 'Sea of Olympus 1000', rtp: '96%', b: [], c: '1e40af,38bdf8', u: P + 'vs20olympx' },
+    { n: 'Arcane Portals', rtp: '96.09%', b: [], c: '164e63,06b6d4', u: P + 'vs20magic' },
+    { n: 'Golden Year', rtp: '97.02%', b: [], c: '991b1b,f59e0b', u: P + 'vs20goldyear' },
+    { n: 'Clash Cash', rtp: '96.14%', b: [], c: '1d4ed8,ea580c', u: P + 'vs20clash' },
+    { n: "Jack's Crypt", rtp: '95.99%', b: [], c: '4c1d95,ea580c', u: P + 'vs20pumpkin' },
+    { n: 'Magical Mine', rtp: '94.6%', b: [], c: '78350f,f59e0b', u: P + 'vs20goldrush' },
+    { n: 'Reel Big Catch', rtp: '96.3%', b: [], c: '0f766e,2dd4bf', u: P + 'vs10bbbonanza' },
+    { n: 'Left 4 Cash', rtp: '96.07%', b: [], c: '27272a,991b1b', u: P + 'vs20zombie' },
+    { n: 'Piece Of Cash', rtp: '96%', b: [], c: 'be185d,f9a8d4', u: P + 'vs20sweet' },
+    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: [], c: '701a75,e879f9', u: P + 'vs20fruitswx' },
+    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: [], c: '86198f,f472b6', u: P + 'vs20sugarrushx' },
+    { n: 'Dragon Quest', rtp: '96.4%', b: [], c: '1e3a8a,60a5fa', u: P + 'vs20drgbless' },
+    { n: 'Samurai Clash', rtp: '96.31%', b: [], c: '7f1d1d,d97706', u: P + 'vs20samurai' },
+    { n: 'Deadliest Sea', rtp: '96.4%', b: [], c: '713f12,ca8a04', u: P + 'vs10bbbonanza' },
+    { n: "Wizard's Academy", rtp: '94.6%', b: [], c: '581c87,f59e0b', u: P + 'vs20wizard' },
+    { n: 'Torture Block', rtp: '96.54%', b: [], c: '450a0a,dc2626', u: P + 'vs20wildwest' },
+    { n: 'John Wild', rtp: '96.3%', b: [], c: '78350f,b45309', u: P + 'vs10johnhunter' },
+    { n: 'Bear Blast', rtp: '95.43%', b: [], c: '1d4ed8,38bdf8', u: P + 'vs20bear' },
+    { n: 'Bear Smash 15000X', rtp: '99%', b: [], c: '991b1b,f43f5e', u: P + 'vs20bearx' },
+    { n: 'Run Away! Zombies', rtp: '96.3%', b: [], c: '064e3b,34d399', u: P + 'vs20zombie' },
+    { n: 'WUKONG', rtp: '95.98%', b: [], c: '451a03,d97706', u: P + 'vs25kingdom' },
+    { n: 'NeZha', rtp: '97.29%', b: [], c: '9a3412,fb923c', u: P + 'vs20nezha' },
+    { n: 'Symbiote', rtp: '97.31%', b: [], c: '09090b,b91c1c', u: P + 'vs20symbiote' },
+    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: [], c: '14532d,84cc16', u: P + 'vs20ghost' },
+    { n: 'Cyberpunk XXII', rtp: '97.08%', b: [], c: '042f2e,10b981', u: P + 'vs20cyber' }
   ];
 
-  const allGames = [...crocoGames, ...games];
+  function mkBadges(arr) {
+    return arr.map(t => {
+      const cls = t === 'NEW' ? 'b-new' : t === 'HOT' ? 'b-hot' : t === 'BONUS' ? 'b-bon' : 'b-old';
+      return `<span class="bdg ${cls}">${t}</span>`;
+    }).join('');
+  }
 
   function setTab(prov) {
-    const isCroco = prov === 'Croco';
-    document.documentElement.style.setProperty('--accent', isCroco ? '#10b981' : '#f59e0b');
-    document.getElementById('btn-croco').className = isCroco ? 'tab-btn active-croco' : 'tab-btn';
-    document.getElementById('btn-tesla').className = !isCroco ? 'tab-btn active-tesla' : 'tab-btn';
+    const isC = prov === 'Croco';
+    document.documentElement.style.setProperty('--accent', isC ? '#10b981' : '#f59e0b');
+    document.documentElement.style.setProperty('--glow', isC ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)');
+    document.getElementById('btn-croco').className = isC ? 'tab-btn active' : 'tab-btn';
+    document.getElementById('btn-tesla').className = !isC ? 'tab-btn active' : 'tab-btn';
+
+    const list = isC ? crocoList : teslaList;
+    const feat = list.find(g => g.feat);
+    const fBox = document.getElementById('featured-box');
+    if (feat) {
+      const [c1, c2] = feat.c.split(',');
+      fBox.innerHTML = `
+        <div class="feat-card">
+          <div class="feat-img" style="background:linear-gradient(135deg,#${c1},#${c2});">
+            <div class="feat-info">
+              <div>
+                <div style="font-size:19px;font-weight:900;text-shadow:0 2px 6px #000;">${feat.n}</div>
+                <div style="font-size:11px;color:#cbd5e1;">Game provider: ${prov}</div>
+              </div>
+              <div class="rtp" style="margin:0;">RTP: ${feat.rtp}</div>
+            </div>
+          </div>
+          <div class="feat-btns">
+            <button class="b-demo" onclick="openGame('${feat.n} (تجريبي)', '${feat.u}')">🧪 تجريبي</button>
+            <button class="b-play" onclick="openGame('${feat.n}', '${feat.u}')">العب ▶</button>
+          </div>
+        </div>`;
+    } else { fBox.innerHTML = ''; }
+
     const grid = document.getElementById('games-grid');
     grid.innerHTML = '';
-    allGames.filter(g => g.p === prov).forEach(g => {
-      const bg = isCroco ? '064e3b,10b981' : '78350f,f59e0b';
+    list.filter(g => !g.feat).forEach(g => {
+      const [c1, c2] = g.c.split(',');
+      const rtpHtml = g.noRtp ? '' : `<div class="rtp">RTP: ${g.rtp}</div>`;
+      const demoBtn = g.noDemo ? '' : `<button class="b-demo" onclick="openGame('${g.n} (تجريبي)', '${g.u}')">🧪 تجريبي</button>`;
       grid.innerHTML += `
         <div class="card">
-          <div class="poster" style="background:linear-gradient(135deg,#${bg.split(',')[0]},#${bg.split(',')[1]});display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;padding:10px;text-align:center;text-shadow:0 2px 6px #000;">${g.n}</div>
+          <div class="p-wrap" style="background:linear-gradient(135deg,#${c1},#${c2});display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;">
+            <div class="badges">${mkBadges(g.b)}</div>
+            <div style="font-size:18px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,0.85);line-height:1.2;">${g.n}</div>
+          </div>
           <div class="c-body">
             <div>
               <div class="g-title">${g.n}</div>
-              <div class="g-prov">Game provider: ${g.p}</div>
-              <div class="rtp">RTP: ${g.rtp}</div>
+              <div class="g-prov">Game provider: ${prov}</div>
+              ${rtpHtml}
             </div>
             <div class="btns">
-              <button class="b-demo" onclick="openGame('${g.n} (تجريبي)', '${g.url}')">تجريبي</button>
-              <button class="b-play" onclick="openGame('${g.n}', '${g.url}')">العب ▶</button>
+              ${demoBtn}
+              <button class="b-play" onclick="openGame('${g.n}', '${g.u}')">العب ▶</button>
             </div>
           </div>
         </div>`;
