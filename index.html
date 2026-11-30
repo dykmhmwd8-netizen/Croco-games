@@ -13,34 +13,29 @@
   .bal-box { background: #1a2029; border: 1px solid #2b3442; padding: 6px 14px; border-radius: 20px; font-weight: bold; color: #facc15; font-size: 14px; display: flex; align-items: center; gap: 5px; }
   .user-box { display: flex; align-items: center; gap: 8px; text-align: left; }
   .avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: bold; background: #1a2029; color: var(--accent); }
-  .slider { position: relative; margin: 12px 14px; border-radius: 16px; overflow: hidden; height: 145px; border: 1px solid #252d38; }
-  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; opacity: 0; transition: opacity 0.6s; background-size: cover; background-position: center; }
+  .slider { position: relative; margin: 12px 14px; border-radius: 16px; overflow: hidden; height: 140px; border: 1px solid #252d38; }
+  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; opacity: 0; transition: opacity 0.6s; }
   .slide.active { opacity: 1; }
   .dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
   .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); }
   .dot.active { width: 18px; border-radius: 4px; background: #facc15; }
   .tabs { display: flex; gap: 10px; padding: 6px 14px 12px; position: sticky; top: 57px; background: rgba(11,14,17,0.92); backdrop-filter: blur(8px); z-index: 40; }
-  .tab-btn { flex: 1; padding: 11px; border-radius: 25px; border: 1px solid #262e38; background: #151a21; color: #9ca3af; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; transition: 0.2s; }
+  .tab-btn { flex: 1; padding: 11px; border-radius: 25px; border: 1px solid #262e38; background: #151a21; color: #9ca3af; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; }
   .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 15px var(--glow); }
-</style>
-</head>
-<body>
-<style>
   .feat-card { margin: 0 14px 14px; background: var(--card); border-radius: 16px; border: 1px solid #262f3b; overflow: hidden; }
-  .feat-img { height: 155px; background-size: cover; background-position: center; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; }
+  .feat-img { height: 150px; background-size: cover; background-position: center; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; }
   .feat-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #151a21 5%, transparent 75%); }
   .feat-info { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
   .feat-btns { display: flex; gap: 8px; padding: 10px 12px 12px; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px; }
   .card { background: var(--card); border-radius: 15px; overflow: hidden; border: 1px solid #222933; display: flex; flex-direction: column; position: relative; }
-  .p-wrap { position: relative; width: 100%; height: 140px; background: #1c222b; overflow: hidden; }
+  .p-wrap { position: relative; width: 100%; height: 135px; overflow: hidden; }
   .poster { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .badges { position: absolute; top: 7px; left: 7px; display: flex; flex-direction: column; gap: 4px; z-index: 3; }
-  .bdg { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
-  .b-new { background: #0284c7; color: #fff; }
-  .b-hot { background: #dc2626; color: #fff; }
-  .b-old { background: #b45309; color: #fef3c7; }
-  .b-bon { background: #7c3aed; color: #fff; }
+  .badges { position: absolute; top: 7px; left: 7px; display: flex; gap: 4px; z-index: 3; }
+  .bdg { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 6px; color: #fff; background: #dc2626; }
+  .b-new { background: #0284c7; }
+  .b-old { background: #b45309; }
+  .b-bon { background: #7c3aed; }
   .c-body { padding: 10px 8px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
   .g-title { font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 3px; }
   .g-prov { font-size: 11px; color: #8b95a5; margin-bottom: 7px; }
@@ -53,6 +48,8 @@
   .m-close { background: #ef4444; color: #fff; border: none; padding: 6px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
   iframe { width: 100%; flex: 1; border: none; }
 </style>
+</head>
+<body>
 <div class="header">
   <div class="bal-box">💰 <span id="u-bal">0</span> ل.س</div>
   <div class="user-box">
@@ -64,17 +61,17 @@
   </div>
 </div>
 
-<div class="slider" id="slider">
+<div class="slider">
   <div class="slide active" style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#064e3b);">
-    <div style="font-size:26px;font-weight:900;color:#facc15;text-shadow:0 2px 10px rgba(0,0,0,0.8);">10% • 10% • 10%</div>
+    <div style="font-size:26px;font-weight:900;color:#facc15;">10% • 10% • 10%</div>
     <div style="font-size:13px;color:#e2e8f0;margin-top:4px;">بونص شحن • إحالات الأصدقاء • استرداد 3 صباحاً</div>
   </div>
   <div class="slide" style="background:linear-gradient(135deg,#831843,#db2777,#f472b6);">
-    <div style="font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 8px #000;">SWEET BONANZA</div>
+    <div style="font-size:24px;font-weight:900;color:#fff;">SWEET BONANZA</div>
     <div style="font-size:12px;color:#fce7f3;margin-top:4px;">مضاعفات تصل إلى 100x في كل لفة</div>
   </div>
   <div class="slide" style="background:linear-gradient(135deg,#4c1d95,#7c3aed,#d97706);">
-    <div style="font-size:24px;font-weight:900;color:#fde047;text-shadow:0 2px 8px #000;">GOLDEN TREE</div>
+    <div style="font-size:24px;font-weight:900;color:#fde047;">GOLDEN TREE</div>
     <div style="font-size:12px;color:#fef3c7;margin-top:4px;">اربح الجائزة الكبرى مع شجرة الذهب</div>
   </div>
   <div class="dots">
@@ -101,111 +98,119 @@
   <iframe id="game-frame" allowfullscreen></iframe>
 </div>
 <script>
-  const tg = window.Telegram.WebApp;
-  tg.expand();
-  const params = new URLSearchParams(window.location.search);
-  const bal = params.get('bal') || '0';
-  const uid = params.get('uid') || '000000';
-  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-  const fname = user ? user.first_name : 'Dark Player';
+  try {
+    var tg = window.Telegram.WebApp;
+    tg.expand();
+    var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (user) {
+      document.getElementById('u-name').innerText = user.first_name || 'Dark Player';
+      document.getElementById('u-av').innerText = (user.first_name || 'D').charAt(0).toUpperCase();
+    }
+  } catch (e) {}
 
+  var params = new URLSearchParams(window.location.search);
+  var bal = params.get('bal') || '0';
+  var uid = params.get('uid') || '000000';
   document.getElementById('u-bal').innerText = bal;
   document.getElementById('m-bal').innerText = bal;
   document.getElementById('u-id').innerText = '#' + uid;
-  document.getElementById('u-name').innerText = fname;
-  document.getElementById('u-av').innerText = fname.charAt(0).toUpperCase();
 
-  let sIdx = 0;
-  setInterval(() => {
-    document.querySelectorAll('.slide').forEach((el, i) => el.classList.toggle('active', i === sIdx));
-    document.querySelectorAll('.dot').forEach((el, i) => el.classList.toggle('active', i === sIdx));
+  var sIdx = 0;
+  setInterval(function() {
+    var slides = document.querySelectorAll('.slide');
+    var dots = document.querySelectorAll('.dot');
+    for (var i = 0; i < slides.length; i++) {
+      slides[i].classList.toggle('active', i === sIdx);
+      dots[i].classList.toggle('active', i === sIdx);
+    }
     sIdx = (sIdx + 1) % 3;
   }, 3500);
 
-  const P = 'https://pragmaticplay.net';
-  const S = 'https://spribe.io';
-  const IMG = 'https://pragmaticplay.net';
+  var P = 'https://pragmaticplay.net';
+  var S = 'https://spribe.io';
+  var IMG = 'https://pragmaticplay.net';
 
-  const teslaList = [
-    { n: 'Sweet Bonanza', rtp: '96%', b: [], img: IMG + 'vs20fruitsw.png', u: P + 'vs20fruitsw', feat: true },
-    { n: 'Burning Hot', rtp: '96.45%', b: ['OLD BUT GOLD'], img: IMG + 'vs5hotburn.png', u: P + 'vs5hotburn' },
-    { n: 'Swirly Spin', rtp: '97.25%', b: ['OLD BUT GOLD'], img: IMG + 'vs20swirly.png', u: P + 'vs20swirly' },
-    { n: 'Crystal', rtp: '96.50%', b: ['NEW', 'HOT'], img: IMG + 'vs20starlight.png', u: P + 'vs20starlight' },
-    { n: 'Uncrossable Rush', rtp: '96.00%', b: [], img: IMG + 'vs20chickdrop.png', u: S + 'mines?currency=USD&lang=EN' },
-    { n: 'Gates of Olympus', rtp: '96.50%', b: ['NEW', 'HOT'], img: IMG + 'vs20olympgate.png', u: P + 'vs20olympgate' },
-    { n: 'Sugar Rush', rtp: '96.50%', b: ['NEW', 'HOT'], img: IMG + 'vs20sugarrush.png', u: P + 'vs20sugarrush' },
-    { n: 'Golden Tree', rtp: '98.14%', b: [], img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree' },
-    { n: 'Aviator', rtp: '97.00%', b: [], img: IMG + 'vs20aviat.png', u: S + 'aviator?currency=USD&lang=EN', noDemo: true },
-    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: ['BONUS'], img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true },
-    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: ['BONUS'], img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true }
+  var teslaList = [
+    { n: 'Sweet Bonanza', rtp: '96%', b: '', img: IMG + 'vs20fruitsw.png', u: P + 'vs20fruitsw', feat: true },
+    { n: 'Burning Hot', rtp: '96.45%', b: 'OLD BUT GOLD', img: IMG + 'vs5hotburn.png', u: P + 'vs5hotburn' },
+    { n: 'Swirly Spin', rtp: '97.25%', b: 'OLD BUT GOLD', img: IMG + 'vs20swirly.png', u: P + 'vs20swirly' },
+    { n: 'Crystal', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20starlight.png', u: P + 'vs20starlight' },
+    { n: 'Uncrossable Rush', rtp: '96.00%', b: '', img: IMG + 'vs20chickdrop.png', u: S + 'mines?currency=USD&lang=EN' },
+    { n: 'Gates of Olympus', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20olympgate.png', u: P + 'vs20olympgate' },
+    { n: 'Sugar Rush', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20sugarrush.png', u: P + 'vs20sugarrush' },
+    { n: 'Golden Tree', rtp: '98.14%', b: '', img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree' },
+    { n: 'Aviator', rtp: '97.00%', b: '', img: IMG + 'vs20aviat.png', u: S + 'aviator?currency=USD&lang=EN', noDemo: true },
+    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true },
+    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true }
   ];
-  const crocoList = [
-    { n: 'Gold of Olympus', rtp: '96.02%', b: [], img: IMG + 'vs20olympx.png', u: P + 'vs20olympx', feat: true },
-    { n: 'Chop Chop', rtp: '96.50%', b: ['NEW'], img: IMG + 'vs20chickdrop.png', u: P + 'vs20chickdrop' },
-    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: ['NEW'], img: IMG + 'vs20starlight.png', u: S + 'plinko?currency=USD&lang=EN' },
-    { n: 'Tim & Larry', rtp: '96.91%', b: [], img: IMG + 'vs20catfather.png', u: P + 'vs20catfather' },
-    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: ['NEW'], img: IMG + 'vs20ganesha.png', u: P + 'vs20ganesha' },
-    { n: 'Cursed Clown', rtp: '97.08%', b: [], img: IMG + 'vs20clown.png', u: P + 'vs20clown' },
-    { n: 'Super Waldo', rtp: '96.99%', b: [], img: IMG + 'vs20superx.png', u: P + 'vs20superx' },
-    { n: 'StarShine Princess', rtp: '95.97%', b: [], img: IMG + 'vs20starlightx.png', u: P + 'vs20starlightx' },
-    { n: 'Rhino Robbery', rtp: '96.73%', b: [], img: IMG + 'vs20rhino.png', u: P + 'vs20rhino' },
-    { n: 'Star Wins', rtp: '96.28%', b: [], img: IMG + 'vs20starz.png', u: P + 'vs20starz' },
-    { n: 'Sea of Olympus 1000', rtp: '96%', b: [], img: IMG + 'vs20olympx.png', u: P + 'vs20olympx' },
-    { n: 'Arcane Portals', rtp: '96.09%', b: [], img: IMG + 'vs20magic.png', u: P + 'vs20magic' },
-    { n: 'Golden Year', rtp: '97.02%', b: [], img: IMG + 'vs20goldyear.png', u: P + 'vs20goldyear' },
-    { n: 'Clash Cash', rtp: '96.14%', b: [], img: IMG + 'vs20clash.png', u: P + 'vs20clash' },
-    { n: 'Jacks Crypt', rtp: '95.99%', b: [], img: IMG + 'vs20pumpkin.png', u: P + 'vs20pumpkin' },
-    { n: 'Magical Mine', rtp: '94.6%', b: [], img: IMG + 'vs20goldrush.png', u: P + 'vs20goldrush' },
-    { n: 'Reel Big Catch', rtp: '96.3%', b: [], img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
-    { n: 'Left 4 Cash', rtp: '96.07%', b: [], img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
-    { n: 'Piece Of Cash', rtp: '96%', b: [], img: IMG + 'vs20sweet.png', u: P + 'vs20sweet' },
-    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: [], img: IMG + 'vs20fruitswx.png', u: P + 'vs20fruitswx' },
-    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: [], img: IMG + 'vs20sugarrushx.png', u: P + 'vs20sugarrushx' },
-    { n: 'Dragon Quest', rtp: '96.4%', b: [], img: IMG + 'vs20drgbless.png', u: P + 'vs20drgbless' },
-    { n: 'Samurai Clash', rtp: '96.31%', b: [], img: IMG + 'vs20samurai.png', u: P + 'vs20samurai' },
-    { n: 'Deadliest Sea', rtp: '96.4%', b: [], img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
-    { n: 'Wizards Academy', rtp: '94.6%', b: [], img: IMG + 'vs20wizard.png', u: P + 'vs20wizard' },
-    { n: 'Torture Block', rtp: '96.54%', b: [], img: IMG + 'vs20wildwest.png', u: P + 'vs20wildwest' },
-    { n: 'John Wild', rtp: '96.3%', b: [], img: IMG + 'vs10johnhunter.png', u: P + 'vs10johnhunter' },
-    { n: 'Bear Blast', rtp: '95.43%', b: [], img: IMG + 'vs20bear.png', u: P + 'vs20bear' },
-    { n: 'Bear Smash 15000X', rtp: '99%', b: [], img: IMG + 'vs20bearx.png', u: P + 'vs20bearx' },
-    { n: 'Run Away! Zombies', rtp: '96.3%', b: [], img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
-    { n: 'WUKONG', rtp: '95.98%', b: [], img: IMG + 'vs25kingdom.png', u: P + 'vs25kingdom' },
-    { n: 'NeZha', rtp: '97.29%', b: [], img: IMG + 'vs20nezha.png', u: P + 'vs20nezha' },
-    { n: 'Symbiote', rtp: '97.31%', b: [], img: IMG + 'vs20symbiote.png', u: P + 'vs20symbiote' },
-    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: [], img: IMG + 'vs20ghost.png', u: P + 'vs20ghost' },
-    { n: 'Cyberpunk XXII', rtp: '97.08%', b: [], img: IMG + 'vs20cyber.png', u: P + 'vs20cyber' }
+  var crocoList = [
+    { n: 'Gold of Olympus', rtp: '96.02%', b: '', img: IMG + 'vs20olympx.png', u: P + 'vs20olympx', feat: true },
+    { n: 'Chop Chop', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20chickdrop.png', u: P + 'vs20chickdrop' },
+    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: 'NEW', img: IMG + 'vs20starlight.png', u: S + 'plinko?currency=USD&lang=EN' },
+    { n: 'Tim & Larry', rtp: '96.91%', b: '', img: IMG + 'vs20catfather.png', u: P + 'vs20catfather' },
+    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: 'NEW', img: IMG + 'vs20ganesha.png', u: P + 'vs20ganesha' },
+    { n: 'Cursed Clown', rtp: '97.08%', b: '', img: IMG + 'vs20clown.png', u: P + 'vs20clown' },
+    { n: 'Super Waldo', rtp: '96.99%', b: '', img: IMG + 'vs20superx.png', u: P + 'vs20superx' },
+    { n: 'StarShine Princess', rtp: '95.97%', b: '', img: IMG + 'vs20starlightx.png', u: P + 'vs20starlightx' },
+    { n: 'Rhino Robbery', rtp: '96.73%', b: '', img: IMG + 'vs20rhino.png', u: P + 'vs20rhino' },
+    { n: 'Star Wins', rtp: '96.28%', b: '', img: IMG + 'vs20starz.png', u: P + 'vs20starz' },
+    { n: 'Sea of Olympus 1000', rtp: '96%', b: '', img: IMG + 'vs20olympx.png', u: P + 'vs20olympx' },
+    { n: 'Arcane Portals', rtp: '96.09%', b: '', img: IMG + 'vs20magic.png', u: P + 'vs20magic' },
+    { n: 'Golden Year', rtp: '97.02%', b: '', img: IMG + 'vs20goldyear.png', u: P + 'vs20goldyear' },
+    { n: 'Clash Cash', rtp: '96.14%', b: '', img: IMG + 'vs20clash.png', u: P + 'vs20clash' },
+    { n: 'Jacks Crypt', rtp: '95.99%', b: '', img: IMG + 'vs20pumpkin.png', u: P + 'vs20pumpkin' },
+    { n: 'Magical Mine', rtp: '94.6%', b: '', img: IMG + 'vs20goldrush.png', u: P + 'vs20goldrush' },
+    { n: 'Reel Big Catch', rtp: '96.3%', b: '', img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
+    { n: 'Left 4 Cash', rtp: '96.07%', b: '', img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
+    { n: 'Piece Of Cash', rtp: '96%', b: '', img: IMG + 'vs20sweet.png', u: P + 'vs20sweet' },
+    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20fruitswx.png', u: P + 'vs20fruitswx' },
+    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20sugarrushx.png', u: P + 'vs20sugarrushx' },
+    { n: 'Dragon Quest', rtp: '96.4%', b: '', img: IMG + 'vs20drgbless.png', u: P + 'vs20drgbless' },
+    { n: 'Samurai Clash', rtp: '96.31%', b: '', img: IMG + 'vs20samurai.png', u: P + 'vs20samurai' },
+    { n: 'Deadliest Sea', rtp: '96.4%', b: '', img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
+    { n: 'Wizards Academy', rtp: '94.6%', b: '', img: IMG + 'vs20wizard.png', u: P + 'vs20wizard' },
+    { n: 'Torture Block', rtp: '96.54%', b: '', img: IMG + 'vs20wildwest.png', u: P + 'vs20wildwest' },
+    { n: 'John Wild', rtp: '96.3%', b: '', img: IMG + 'vs10johnhunter.png', u: P + 'vs10johnhunter' },
+    { n: 'Bear Blast', rtp: '95.43%', b: '', img: IMG + 'vs20bear.png', u: P + 'vs20bear' },
+    { n: 'Bear Smash 15000X', rtp: '99%', b: '', img: IMG + 'vs20bearx.png', u: P + 'vs20bearx' },
+    { n: 'Run Away! Zombies', rtp: '96.3%', b: '', img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
+    { n: 'WUKONG', rtp: '95.98%', b: '', img: IMG + 'vs25kingdom.png', u: P + 'vs25kingdom' },
+    { n: 'NeZha', rtp: '97.29%', b: '', img: IMG + 'vs20nezha.png', u: P + 'vs20nezha' },
+    { n: 'Symbiote', rtp: '97.31%', b: '', img: IMG + 'vs20symbiote.png', u: P + 'vs20symbiote' },
+    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: '', img: IMG + 'vs20ghost.png', u: P + 'vs20ghost' },
+    { n: 'Cyberpunk XXII', rtp: '97.08%', b: '', img: IMG + 'vs20cyber.png', u: P + 'vs20cyber' }
   ];
-
-  function mkBadges(arr) {
-    return arr.map(t => {
-      const cls = t === 'NEW' ? 'b-new' : t === 'HOT' ? 'b-hot' : t === 'BONUS' ? 'b-bon' : 'b-old';
-      return '<span class="bdg ' + cls + '">' + t + '</span>';
-    }).join('');
-  }
 
   function setTab(prov) {
-    const isC = prov === 'Croco';
+    var isC = prov === 'Croco';
     document.documentElement.style.setProperty('--accent', isC ? '#10b981' : '#f59e0b');
     document.documentElement.style.setProperty('--glow', isC ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)');
     document.getElementById('btn-croco').className = isC ? 'tab-btn active' : 'tab-btn';
     document.getElementById('btn-tesla').className = !isC ? 'tab-btn active' : 'tab-btn';
 
-    const list = isC ? crocoList : teslaList;
-    const feat = list.find(g => g.feat);
-    const fBox = document.getElementById('featured-box');
-    if (feat) {
-      fBox.innerHTML = '<div class="feat-card"><div class="feat-img" style="background-image:url(\'' + feat.img + '\'),linear-gradient(135deg,#064e3b,#d97706);"><div class="feat-info"><div><div style="font-size:19px;font-weight:900;text-shadow:0 2px 6px #000;">' + feat.n + '</div><div style="font-size:11px;color:#cbd5e1;">Game provider: ' + prov + '</div></div><div class="rtp" style="margin:0;">RTP: ' + feat.rtp + '</div></div></div><div class="feat-btns"><button class="b-demo" onclick="openGame(\'' + feat.n + ' (تجريبي)\', \'' + feat.u + '\')">🧪 تجريبي</button><button class="b-play" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">العب ▶</button></div></div>';
+    var list = isC ? crocoList : teslaList;
+    var feat = list[0];
+    var fBox = document.getElementById('featured-box');
+    if (feat && feat.feat) {
+      fBox.innerHTML = '<div class="feat-card"><div class="feat-img" style="background-image:url(' + feat.img + '),linear-gradient(135deg,#064e3b,#d97706);"><div class="feat-info"><div><div style="font-size:19px;font-weight:900;">' + feat.n + '</div><div style="font-size:11px;color:#cbd5e1;">Game provider: ' + prov + '</div></div><div class="rtp" style="margin:0;">RTP: ' + feat.rtp + '</div></div></div><div class="feat-btns"><button class="b-demo" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">🧪 تجريبي</button><button class="b-play" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">العب ▶</button></div></div>';
     } else { fBox.innerHTML = ''; }
 
-    const grid = document.getElementById('games-grid');
-    grid.innerHTML = '';
-    list.filter(g => !g.feat).forEach(g => {
-      const rtpHtml = g.noRtp ? '' : '<div class="rtp">RTP: ' + g.rtp + '</div>';
-      const demoBtn = g.noDemo ? '' : '<button class="b-demo" onclick="openGame(\'' + g.n + ' (تجريبي)\', \'' + g.u + '\')">🧪 تجريبي</button>';
-      const bgGrad = isC ? '#064e3b,#10b981' : '#78350f,#f59e0b';
-      grid.innerHTML += '<div class="card"><div class="p-wrap" style="background:linear-gradient(135deg,' + bgGrad + ');"><div class="badges">' + mkBadges(g.b) + '</div><img class="poster" src="' + g.img + '" onerror="this.style.display=\'none\'"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-weight:900;font-size:16px;text-shadow:0 2px 8px #000;pointer-events:none;">' + g.n + '</div></div><div class="c-body"><div><div class="g-title">' + g.n + '</div><div class="g-prov">Game provider: ' + prov + '</div>' + rtpHtml + '</div><div class="btns">' + demoBtn + '<button class="b-play" onclick="openGame(\'' + g.n + '\', \'' + g.u + '\')">العب ▶</button></div></div></div>';
-    });
+    var grid = document.getElementById('games-grid');
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var g = list[i];
+      if (g.feat) continue;
+      var bdgHtml = '';
+      if (g.b) {
+        var bCls = g.b === 'NEW' ? 'b-new' : (g.b === 'BONUS' ? 'b-bon' : (g.b === 'OLD BUT GOLD' ? 'b-old' : ''));
+        bdgHtml = '<div class="badges"><span class="bdg ' + bCls + '">' + g.b + '</span></div>';
+      }
+      var rtpHtml = g.noRtp ? '' : '<div class="rtp">RTP: ' + g.rtp + '</div>';
+      var demoBtn = g.noDemo ? '' : '<button class="b-demo" onclick="openGame(\'' + g.n + '\', \'' + g.u + '\')">🧪 تجريبي</button>';
+      var bgGrad = isC ? '#064e3b,#10b981' : '#78350f,#f59e0b';
+      html += '<div class="card"><div class="p-wrap" style="background:linear-gradient(135deg,' + bgGrad + ');">' + bdgHtml + '<img class="poster" src="' + g.img + '" onerror="this.remove()"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-weight:900;font-size:16px;text-shadow:0 2px 8px #000;pointer-events:none;">' + g.n + '</div></div><div class="c-body"><div><div class="g-title">' + g.n + '</div><div class="g-prov">Game provider: ' + prov + '</div>' + rtpHtml + '</div><div class="btns">' + demoBtn + '<button class="b-play" onclick="openGame(\'' + g.n + '\', \'' + g.u + '\')">العب ▶</button></div></div></div>';
+    }
+    grid.innerHTML = html;
   }
 
   function openGame(title, url) {
