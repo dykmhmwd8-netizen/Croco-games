@@ -189,7 +189,7 @@
     document.getElementById('btn-tesla').className = !isC ? 'tab-btn active' : 'tab-btn';
 
     var list = isC ? crocoList : teslaList;
-    var feat = list[0];
+        var feat = list.slice(0, 1).pop();
     var fBox = document.getElementById('featured-box');
     if (feat && feat.feat) {
       fBox.innerHTML = '<div class="feat-card"><div class="feat-img" style="background-image:url(' + feat.img + '),linear-gradient(135deg,#064e3b,#d97706);"><div class="feat-info"><div><div style="font-size:19px;font-weight:900;">' + feat.n + '</div><div style="font-size:11px;color:#cbd5e1;">Game provider: ' + prov + '</div></div><div class="rtp" style="margin:0;">RTP: ' + feat.rtp + '</div></div></div><div class="feat-btns"><button class="b-demo" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">🧪 تجريبي</button><button class="b-play" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">العب ▶</button></div></div>';
