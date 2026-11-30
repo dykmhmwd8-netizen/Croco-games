@@ -213,9 +213,10 @@
     grid.innerHTML = html;
   }
 
-  function openGame(title, url) {
+    function openGame(title, url) {
     document.getElementById('m-title').innerText = title;
-    document.getElementById('game-frame').src = url;
+    var f = document.getElementById('game-frame');
+    f.src = url;
     document.getElementById('modal').style.display = 'flex';
   }
 
