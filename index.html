@@ -106,7 +106,7 @@
   const params = new URLSearchParams(window.location.search);
   const bal = params.get('bal') || '0';
   const uid = params.get('uid') || '000000';
-  const user = tg.initDataUnsafe?.user;
+  const user = tg.initDataUnsafe && tg.initDataUnsafe.user;
   const fname = user ? user.first_name : 'Dark Player';
 
   document.getElementById('u-bal').innerText = bal;
@@ -124,62 +124,63 @@
 
   const P = 'https://pragmaticplay.net';
   const S = 'https://spribe.io';
+  const IMG = 'https://pragmaticplay.net';
 
   const teslaList = [
-    { n: 'Sweet Bonanza', rtp: '96%', b: [], c: 'db2777,f472b6', u: P + 'vs20fruitsw', feat: true },
-    { n: 'Burning Hot', rtp: '96.45%', b: ['OLD BUT GOLD'], c: '991b1b,ea580c', u: P + 'vs5hotburn' },
-    { n: 'Swirly Spin', rtp: '97.25%', b: ['OLD BUT GOLD'], c: '065f46,10b981', u: P + 'vs20swirly' },
-    { n: 'Crystal', rtp: '96.50%', b: ['NEW', 'HOT'], c: '7e22ce,ec4899', u: P + 'vs20starlight' },
-    { n: 'Uncrossable Rush', rtp: '96.00%', b: [], c: '1d4ed8,3b82f6', u: S + 'mines?currency=USD&lang=EN' },
-    { n: 'Gates of Olympus', rtp: '96.50%', b: ['NEW', 'HOT'], c: 'b45309,f59e0b', u: P + 'vs20olympgate' },
-    { n: 'Sugar Rush', rtp: '96.50%', b: ['NEW', 'HOT'], c: 'be185d,f43f5e', u: P + 'vs20sugarrush' },
-    { n: 'Golden Tree', rtp: '98.14%', b: [], c: '854d0e,eab308', u: P + 'vs20goldtree' },
-    { n: 'Aviator', rtp: '97.00%', b: [], c: '7f1d1d,dc2626', u: S + 'aviator?currency=USD&lang=EN', noDemo: true },
-    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: ['BONUS'], c: '581c87,9333ea', u: P + 'vs20goldtree', noRtp: true },
-    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: ['BONUS'], c: '713f12,ca8a04', u: P + 'vs20goldtree', noRtp: true }
+    { n: 'Sweet Bonanza', rtp: '96%', b: [], img: IMG + 'vs20fruitsw.png', u: P + 'vs20fruitsw', feat: true },
+    { n: 'Burning Hot', rtp: '96.45%', b: ['OLD BUT GOLD'], img: IMG + 'vs5hotburn.png', u: P + 'vs5hotburn' },
+    { n: 'Swirly Spin', rtp: '97.25%', b: ['OLD BUT GOLD'], img: IMG + 'vs20swirly.png', u: P + 'vs20swirly' },
+    { n: 'Crystal', rtp: '96.50%', b: ['NEW', 'HOT'], img: IMG + 'vs20starlight.png', u: P + 'vs20starlight' },
+    { n: 'Uncrossable Rush', rtp: '96.00%', b: [], img: IMG + 'vs20chickdrop.png', u: S + 'mines?currency=USD&lang=EN' },
+    { n: 'Gates of Olympus', rtp: '96.50%', b: ['NEW', 'HOT'], img: IMG + 'vs20olympgate.png', u: P + 'vs20olympgate' },
+    { n: 'Sugar Rush', rtp: '96.50%', b: ['NEW', 'HOT'], img: IMG + 'vs20sugarrush.png', u: P + 'vs20sugarrush' },
+    { n: 'Golden Tree', rtp: '98.14%', b: [], img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree' },
+    { n: 'Aviator', rtp: '97.00%', b: [], img: IMG + 'vs20aviat.png', u: S + 'aviator?currency=USD&lang=EN', noDemo: true },
+    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: ['BONUS'], img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true },
+    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: ['BONUS'], img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true }
   ];
   const crocoList = [
-    { n: 'Gold of Olympus', rtp: '96.02%', b: [], c: '78350f,d97706', u: P + 'vs20olympx', feat: true },
-    { n: 'Chop Chop', rtp: '96.50%', b: ['NEW'], c: '991b1b,ef4444', u: P + 'vs20chickdrop' },
-    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: ['NEW'], c: '1e3a8a,10b981', u: S + 'plinko?currency=USD&lang=EN' },
-    { n: 'Tim & Larry', rtp: '96.91%', b: [], c: '0369a1,38bdf8', u: P + 'vs20catfather' },
-    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: ['NEW'], c: '92400e,f59e0b', u: P + 'vs20ganesha' },
-    { n: 'Cursed Clown', rtp: '97.08%', b: [], c: '18181b,dc2626', u: P + 'vs20clown' },
-    { n: 'Super Waldo', rtp: '96.99%', b: [], c: 'b91c1c,facc15', u: P + 'vs20superx' },
-    { n: 'StarShine Princess', rtp: '95.97%', b: [], c: '9d174d,f472b6', u: P + 'vs20starlightx' },
-    { n: 'Rhino Robbery', rtp: '96.73%', b: [], c: '065f46,eab308', u: P + 'vs20rhino' },
-    { n: 'Star Wins', rtp: '96.28%', b: [], c: '312e81,6366f1', u: P + 'vs20starz' },
-    { n: 'Sea of Olympus 1000', rtp: '96%', b: [], c: '1e40af,38bdf8', u: P + 'vs20olympx' },
-    { n: 'Arcane Portals', rtp: '96.09%', b: [], c: '164e63,06b6d4', u: P + 'vs20magic' },
-    { n: 'Golden Year', rtp: '97.02%', b: [], c: '991b1b,f59e0b', u: P + 'vs20goldyear' },
-    { n: 'Clash Cash', rtp: '96.14%', b: [], c: '1d4ed8,ea580c', u: P + 'vs20clash' },
-    { n: "Jack's Crypt", rtp: '95.99%', b: [], c: '4c1d95,ea580c', u: P + 'vs20pumpkin' },
-    { n: 'Magical Mine', rtp: '94.6%', b: [], c: '78350f,f59e0b', u: P + 'vs20goldrush' },
-    { n: 'Reel Big Catch', rtp: '96.3%', b: [], c: '0f766e,2dd4bf', u: P + 'vs10bbbonanza' },
-    { n: 'Left 4 Cash', rtp: '96.07%', b: [], c: '27272a,991b1b', u: P + 'vs20zombie' },
-    { n: 'Piece Of Cash', rtp: '96%', b: [], c: 'be185d,f9a8d4', u: P + 'vs20sweet' },
-    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: [], c: '701a75,e879f9', u: P + 'vs20fruitswx' },
-    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: [], c: '86198f,f472b6', u: P + 'vs20sugarrushx' },
-    { n: 'Dragon Quest', rtp: '96.4%', b: [], c: '1e3a8a,60a5fa', u: P + 'vs20drgbless' },
-    { n: 'Samurai Clash', rtp: '96.31%', b: [], c: '7f1d1d,d97706', u: P + 'vs20samurai' },
-    { n: 'Deadliest Sea', rtp: '96.4%', b: [], c: '713f12,ca8a04', u: P + 'vs10bbbonanza' },
-    { n: "Wizard's Academy", rtp: '94.6%', b: [], c: '581c87,f59e0b', u: P + 'vs20wizard' },
-    { n: 'Torture Block', rtp: '96.54%', b: [], c: '450a0a,dc2626', u: P + 'vs20wildwest' },
-    { n: 'John Wild', rtp: '96.3%', b: [], c: '78350f,b45309', u: P + 'vs10johnhunter' },
-    { n: 'Bear Blast', rtp: '95.43%', b: [], c: '1d4ed8,38bdf8', u: P + 'vs20bear' },
-    { n: 'Bear Smash 15000X', rtp: '99%', b: [], c: '991b1b,f43f5e', u: P + 'vs20bearx' },
-    { n: 'Run Away! Zombies', rtp: '96.3%', b: [], c: '064e3b,34d399', u: P + 'vs20zombie' },
-    { n: 'WUKONG', rtp: '95.98%', b: [], c: '451a03,d97706', u: P + 'vs25kingdom' },
-    { n: 'NeZha', rtp: '97.29%', b: [], c: '9a3412,fb923c', u: P + 'vs20nezha' },
-    { n: 'Symbiote', rtp: '97.31%', b: [], c: '09090b,b91c1c', u: P + 'vs20symbiote' },
-    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: [], c: '14532d,84cc16', u: P + 'vs20ghost' },
-    { n: 'Cyberpunk XXII', rtp: '97.08%', b: [], c: '042f2e,10b981', u: P + 'vs20cyber' }
+    { n: 'Gold of Olympus', rtp: '96.02%', b: [], img: IMG + 'vs20olympx.png', u: P + 'vs20olympx', feat: true },
+    { n: 'Chop Chop', rtp: '96.50%', b: ['NEW'], img: IMG + 'vs20chickdrop.png', u: P + 'vs20chickdrop' },
+    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: ['NEW'], img: IMG + 'vs20starlight.png', u: S + 'plinko?currency=USD&lang=EN' },
+    { n: 'Tim & Larry', rtp: '96.91%', b: [], img: IMG + 'vs20catfather.png', u: P + 'vs20catfather' },
+    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: ['NEW'], img: IMG + 'vs20ganesha.png', u: P + 'vs20ganesha' },
+    { n: 'Cursed Clown', rtp: '97.08%', b: [], img: IMG + 'vs20clown.png', u: P + 'vs20clown' },
+    { n: 'Super Waldo', rtp: '96.99%', b: [], img: IMG + 'vs20superx.png', u: P + 'vs20superx' },
+    { n: 'StarShine Princess', rtp: '95.97%', b: [], img: IMG + 'vs20starlightx.png', u: P + 'vs20starlightx' },
+    { n: 'Rhino Robbery', rtp: '96.73%', b: [], img: IMG + 'vs20rhino.png', u: P + 'vs20rhino' },
+    { n: 'Star Wins', rtp: '96.28%', b: [], img: IMG + 'vs20starz.png', u: P + 'vs20starz' },
+    { n: 'Sea of Olympus 1000', rtp: '96%', b: [], img: IMG + 'vs20olympx.png', u: P + 'vs20olympx' },
+    { n: 'Arcane Portals', rtp: '96.09%', b: [], img: IMG + 'vs20magic.png', u: P + 'vs20magic' },
+    { n: 'Golden Year', rtp: '97.02%', b: [], img: IMG + 'vs20goldyear.png', u: P + 'vs20goldyear' },
+    { n: 'Clash Cash', rtp: '96.14%', b: [], img: IMG + 'vs20clash.png', u: P + 'vs20clash' },
+    { n: 'Jacks Crypt', rtp: '95.99%', b: [], img: IMG + 'vs20pumpkin.png', u: P + 'vs20pumpkin' },
+    { n: 'Magical Mine', rtp: '94.6%', b: [], img: IMG + 'vs20goldrush.png', u: P + 'vs20goldrush' },
+    { n: 'Reel Big Catch', rtp: '96.3%', b: [], img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
+    { n: 'Left 4 Cash', rtp: '96.07%', b: [], img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
+    { n: 'Piece Of Cash', rtp: '96%', b: [], img: IMG + 'vs20sweet.png', u: P + 'vs20sweet' },
+    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: [], img: IMG + 'vs20fruitswx.png', u: P + 'vs20fruitswx' },
+    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: [], img: IMG + 'vs20sugarrushx.png', u: P + 'vs20sugarrushx' },
+    { n: 'Dragon Quest', rtp: '96.4%', b: [], img: IMG + 'vs20drgbless.png', u: P + 'vs20drgbless' },
+    { n: 'Samurai Clash', rtp: '96.31%', b: [], img: IMG + 'vs20samurai.png', u: P + 'vs20samurai' },
+    { n: 'Deadliest Sea', rtp: '96.4%', b: [], img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
+    { n: 'Wizards Academy', rtp: '94.6%', b: [], img: IMG + 'vs20wizard.png', u: P + 'vs20wizard' },
+    { n: 'Torture Block', rtp: '96.54%', b: [], img: IMG + 'vs20wildwest.png', u: P + 'vs20wildwest' },
+    { n: 'John Wild', rtp: '96.3%', b: [], img: IMG + 'vs10johnhunter.png', u: P + 'vs10johnhunter' },
+    { n: 'Bear Blast', rtp: '95.43%', b: [], img: IMG + 'vs20bear.png', u: P + 'vs20bear' },
+    { n: 'Bear Smash 15000X', rtp: '99%', b: [], img: IMG + 'vs20bearx.png', u: P + 'vs20bearx' },
+    { n: 'Run Away! Zombies', rtp: '96.3%', b: [], img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
+    { n: 'WUKONG', rtp: '95.98%', b: [], img: IMG + 'vs25kingdom.png', u: P + 'vs25kingdom' },
+    { n: 'NeZha', rtp: '97.29%', b: [], img: IMG + 'vs20nezha.png', u: P + 'vs20nezha' },
+    { n: 'Symbiote', rtp: '97.31%', b: [], img: IMG + 'vs20symbiote.png', u: P + 'vs20symbiote' },
+    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: [], img: IMG + 'vs20ghost.png', u: P + 'vs20ghost' },
+    { n: 'Cyberpunk XXII', rtp: '97.08%', b: [], img: IMG + 'vs20cyber.png', u: P + 'vs20cyber' }
   ];
 
   function mkBadges(arr) {
     return arr.map(t => {
       const cls = t === 'NEW' ? 'b-new' : t === 'HOT' ? 'b-hot' : t === 'BONUS' ? 'b-bon' : 'b-old';
-      return `<span class="bdg ${cls}">${t}</span>`;
+      return '<span class="bdg ' + cls + '">' + t + '</span>';
     }).join('');
   }
 
@@ -194,49 +195,16 @@
     const feat = list.find(g => g.feat);
     const fBox = document.getElementById('featured-box');
     if (feat) {
-      const [c1, c2] = feat.c.split(',');
-      fBox.innerHTML = `
-        <div class="feat-card">
-          <div class="feat-img" style="background:linear-gradient(135deg,#${c1},#${c2});">
-            <div class="feat-info">
-              <div>
-                <div style="font-size:19px;font-weight:900;text-shadow:0 2px 6px #000;">${feat.n}</div>
-                <div style="font-size:11px;color:#cbd5e1;">Game provider: ${prov}</div>
-              </div>
-              <div class="rtp" style="margin:0;">RTP: ${feat.rtp}</div>
-            </div>
-          </div>
-          <div class="feat-btns">
-            <button class="b-demo" onclick="openGame('${feat.n} (تجريبي)', '${feat.u}')">🧪 تجريبي</button>
-            <button class="b-play" onclick="openGame('${feat.n}', '${feat.u}')">العب ▶</button>
-          </div>
-        </div>`;
+      fBox.innerHTML = '<div class="feat-card"><div class="feat-img" style="background-image:url(\'' + feat.img + '\'),linear-gradient(135deg,#064e3b,#d97706);"><div class="feat-info"><div><div style="font-size:19px;font-weight:900;text-shadow:0 2px 6px #000;">' + feat.n + '</div><div style="font-size:11px;color:#cbd5e1;">Game provider: ' + prov + '</div></div><div class="rtp" style="margin:0;">RTP: ' + feat.rtp + '</div></div></div><div class="feat-btns"><button class="b-demo" onclick="openGame(\'' + feat.n + ' (تجريبي)\', \'' + feat.u + '\')">🧪 تجريبي</button><button class="b-play" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">العب ▶</button></div></div>';
     } else { fBox.innerHTML = ''; }
 
     const grid = document.getElementById('games-grid');
     grid.innerHTML = '';
     list.filter(g => !g.feat).forEach(g => {
-      const [c1, c2] = g.c.split(',');
-      const rtpHtml = g.noRtp ? '' : `<div class="rtp">RTP: ${g.rtp}</div>`;
-      const demoBtn = g.noDemo ? '' : `<button class="b-demo" onclick="openGame('${g.n} (تجريبي)', '${g.u}')">🧪 تجريبي</button>`;
-      grid.innerHTML += `
-        <div class="card">
-          <div class="p-wrap" style="background:linear-gradient(135deg,#${c1},#${c2});display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;">
-            <div class="badges">${mkBadges(g.b)}</div>
-            <div style="font-size:18px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,0.85);line-height:1.2;">${g.n}</div>
-          </div>
-          <div class="c-body">
-            <div>
-              <div class="g-title">${g.n}</div>
-              <div class="g-prov">Game provider: ${prov}</div>
-              ${rtpHtml}
-            </div>
-            <div class="btns">
-              ${demoBtn}
-              <button class="b-play" onclick="openGame('${g.n}', '${g.u}')">العب ▶</button>
-            </div>
-          </div>
-        </div>`;
+      const rtpHtml = g.noRtp ? '' : '<div class="rtp">RTP: ' + g.rtp + '</div>';
+      const demoBtn = g.noDemo ? '' : '<button class="b-demo" onclick="openGame(\'' + g.n + ' (تجريبي)\', \'' + g.u + '\')">🧪 تجريبي</button>';
+      const bgGrad = isC ? '#064e3b,#10b981' : '#78350f,#f59e0b';
+      grid.innerHTML += '<div class="card"><div class="p-wrap" style="background:linear-gradient(135deg,' + bgGrad + ');"><div class="badges">' + mkBadges(g.b) + '</div><img class="poster" src="' + g.img + '" onerror="this.style.display=\'none\'"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-weight:900;font-size:16px;text-shadow:0 2px 8px #000;pointer-events:none;">' + g.n + '</div></div><div class="c-body"><div><div class="g-title">' + g.n + '</div><div class="g-prov">Game provider: ' + prov + '</div>' + rtpHtml + '</div><div class="btns">' + demoBtn + '<button class="b-play" onclick="openGame(\'' + g.n + '\', \'' + g.u + '\')">العب ▶</button></div></div></div>';
     });
   }
 
