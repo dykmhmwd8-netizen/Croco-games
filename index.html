@@ -126,59 +126,61 @@
     sIdx = (sIdx + 1) % 3;
   }, 3500);
 
-  var P = 'https://pragmaticplay.net';
-  var S = 'https://spribe.io';
+  var C = 'https://crocogaming.com';
+  var SL = 'https://slotslaunch.com';
+  var SP = 'https://slotslaunch.com';
+  var PS = 'https://slotslaunch.com';
   var IMG = 'https://pragmaticplay.net';
 
   var teslaList = [
-    { n: 'Sweet Bonanza', rtp: '96%', b: '', img: IMG + 'vs20fruitsw.png', u: P + 'vs20fruitsw', feat: true },
-    { n: 'Burning Hot', rtp: '96.45%', b: 'OLD BUT GOLD', img: IMG + 'vs5hotburn.png', u: P + 'vs5hotburn' },
-    { n: 'Swirly Spin', rtp: '97.25%', b: 'OLD BUT GOLD', img: IMG + 'vs20swirly.png', u: P + 'vs20swirly' },
-    { n: 'Crystal', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20starlight.png', u: P + 'vs20starlight' },
-    { n: 'Uncrossable Rush', rtp: '96.00%', b: '', img: IMG + 'vs20chickdrop.png', u: S + 'mines?currency=USD&lang=EN' },
-    { n: 'Gates of Olympus', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20olympgate.png', u: P + 'vs20olympgate' },
-    { n: 'Sugar Rush', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20sugarrush.png', u: P + 'vs20sugarrush' },
-    { n: 'Golden Tree', rtp: '98.14%', b: '', img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree' },
-    { n: 'Aviator', rtp: '97.00%', b: '', img: IMG + 'vs20aviat.png', u: S + 'aviator?currency=USD&lang=EN', noDemo: true },
-    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true },
-    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: P + 'vs20goldtree', noRtp: true }
+    { n: 'Sweet Bonanza', rtp: '96%', b: '', img: IMG + 'vs20fruitsw.png', u: SL + 'sweet-bonanza', feat: true },
+    { n: 'Burning Hot', rtp: '96.45%', b: 'OLD BUT GOLD', img: IMG + 'vs5hotburn.png', u: SL + 'hot-to-burn' },
+    { n: 'Swirly Spin', rtp: '97.25%', b: 'OLD BUT GOLD', img: IMG + 'vs20swirly.png', u: SL + 'fruit-party' },
+    { n: 'Crystal', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20starlight.png', u: SL + 'starlight-princess' },
+    { n: 'Uncrossable Rush', rtp: '96.00%', b: '', img: IMG + 'vs20chickdrop.png', u: SP + 'mines' },
+    { n: 'Gates of Olympus', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20olympgate.png', u: SL + 'gates-of-olympus' },
+    { n: 'Sugar Rush', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20sugarrush.png', u: SL + 'sugar-rush' },
+    { n: 'Golden Tree', rtp: '98.14%', b: '', img: IMG + 'vs20goldtree.png', u: PS + 'golden-tree' },
+    { n: 'Aviator', rtp: '97.00%', b: '', img: IMG + 'vs20aviat.png', u: SP + 'aviator', noDemo: true },
+    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: PS + 'golden-tree', noRtp: true },
+    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: PS + 'golden-tree', noRtp: true }
   ];
   var crocoList = [
-    { n: 'Gold of Olympus', rtp: '96.02%', b: '', img: IMG + 'vs20olympx.png', u: P + 'vs20olympx', feat: true },
-    { n: 'Chop Chop', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20chickdrop.png', u: P + 'vs20chickdrop' },
-    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: 'NEW', img: IMG + 'vs20starlight.png', u: S + 'plinko?currency=USD&lang=EN' },
-    { n: 'Tim & Larry', rtp: '96.91%', b: '', img: IMG + 'vs20catfather.png', u: P + 'vs20catfather' },
-    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: 'NEW', img: IMG + 'vs20ganesha.png', u: P + 'vs20ganesha' },
-    { n: 'Cursed Clown', rtp: '97.08%', b: '', img: IMG + 'vs20clown.png', u: P + 'vs20clown' },
-    { n: 'Super Waldo', rtp: '96.99%', b: '', img: IMG + 'vs20superx.png', u: P + 'vs20superx' },
-    { n: 'StarShine Princess', rtp: '95.97%', b: '', img: IMG + 'vs20starlightx.png', u: P + 'vs20starlightx' },
-    { n: 'Rhino Robbery', rtp: '96.73%', b: '', img: IMG + 'vs20rhino.png', u: P + 'vs20rhino' },
-    { n: 'Star Wins', rtp: '96.28%', b: '', img: IMG + 'vs20starz.png', u: P + 'vs20starz' },
-    { n: 'Sea of Olympus 1000', rtp: '96%', b: '', img: IMG + 'vs20olympx.png', u: P + 'vs20olympx' },
-    { n: 'Arcane Portals', rtp: '96.09%', b: '', img: IMG + 'vs20magic.png', u: P + 'vs20magic' },
-    { n: 'Golden Year', rtp: '97.02%', b: '', img: IMG + 'vs20goldyear.png', u: P + 'vs20goldyear' },
-    { n: 'Clash Cash', rtp: '96.14%', b: '', img: IMG + 'vs20clash.png', u: P + 'vs20clash' },
-    { n: 'Jacks Crypt', rtp: '95.99%', b: '', img: IMG + 'vs20pumpkin.png', u: P + 'vs20pumpkin' },
-    { n: 'Magical Mine', rtp: '94.6%', b: '', img: IMG + 'vs20goldrush.png', u: P + 'vs20goldrush' },
-    { n: 'Reel Big Catch', rtp: '96.3%', b: '', img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
-    { n: 'Left 4 Cash', rtp: '96.07%', b: '', img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
-    { n: 'Piece Of Cash', rtp: '96%', b: '', img: IMG + 'vs20sweet.png', u: P + 'vs20sweet' },
-    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20fruitswx.png', u: P + 'vs20fruitswx' },
-    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20sugarrushx.png', u: P + 'vs20sugarrushx' },
-    { n: 'Dragon Quest', rtp: '96.4%', b: '', img: IMG + 'vs20drgbless.png', u: P + 'vs20drgbless' },
-    { n: 'Samurai Clash', rtp: '96.31%', b: '', img: IMG + 'vs20samurai.png', u: P + 'vs20samurai' },
-    { n: 'Deadliest Sea', rtp: '96.4%', b: '', img: IMG + 'vs10bbbonanza.png', u: P + 'vs10bbbonanza' },
-    { n: 'Wizards Academy', rtp: '94.6%', b: '', img: IMG + 'vs20wizard.png', u: P + 'vs20wizard' },
-    { n: 'Torture Block', rtp: '96.54%', b: '', img: IMG + 'vs20wildwest.png', u: P + 'vs20wildwest' },
-    { n: 'John Wild', rtp: '96.3%', b: '', img: IMG + 'vs10johnhunter.png', u: P + 'vs10johnhunter' },
-    { n: 'Bear Blast', rtp: '95.43%', b: '', img: IMG + 'vs20bear.png', u: P + 'vs20bear' },
-    { n: 'Bear Smash 15000X', rtp: '99%', b: '', img: IMG + 'vs20bearx.png', u: P + 'vs20bearx' },
-    { n: 'Run Away! Zombies', rtp: '96.3%', b: '', img: IMG + 'vs20zombie.png', u: P + 'vs20zombie' },
-    { n: 'WUKONG', rtp: '95.98%', b: '', img: IMG + 'vs25kingdom.png', u: P + 'vs25kingdom' },
-    { n: 'NeZha', rtp: '97.29%', b: '', img: IMG + 'vs20nezha.png', u: P + 'vs20nezha' },
-    { n: 'Symbiote', rtp: '97.31%', b: '', img: IMG + 'vs20symbiote.png', u: P + 'vs20symbiote' },
-    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: '', img: IMG + 'vs20ghost.png', u: P + 'vs20ghost' },
-    { n: 'Cyberpunk XXII', rtp: '97.08%', b: '', img: IMG + 'vs20cyber.png', u: P + 'vs20cyber' }
+    { n: 'Gold of Olympus', rtp: '96.02%', b: '', img: IMG + 'vs20olympx.png', u: C + 'Gold%20of%20Olympus', feat: true },
+    { n: 'Chop Chop', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20chickdrop.png', u: C + 'Chop%20Chop' },
+    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: 'NEW', img: IMG + 'vs20starlight.png', u: C + 'Pinball%20Striker%2020000x' },
+    { n: 'Tim & Larry', rtp: '96.91%', b: '', img: IMG + 'vs20catfather.png', u: C + 'Tim%20%26%20Larry' },
+    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: 'NEW', img: IMG + 'vs20ganesha.png', u: C + 'Ganesha%20Golden%20Wheel' },
+    { n: 'Cursed Clown', rtp: '97.08%', b: '', img: IMG + 'vs20clown.png', u: C + 'Cursed%20Clown' },
+    { n: 'Super Waldo', rtp: '96.99%', b: '', img: IMG + 'vs20superx.png', u: C + 'Super%20Waldo' },
+    { n: 'StarShine Princess', rtp: '95.97%', b: '', img: IMG + 'vs20starlightx.png', u: C + 'StarShine%20Princess' },
+    { n: 'Rhino Robbery', rtp: '96.73%', b: '', img: IMG + 'vs20rhino.png', u: C + 'Rhino%20Robbery' },
+    { n: 'Star Wins', rtp: '96.28%', b: '', img: IMG + 'vs20starz.png', u: C + 'Star%20Wins' },
+    { n: 'Sea of Olympus 1000', rtp: '96%', b: '', img: IMG + 'vs20olympx.png', u: C + 'Sea%20of%20Olympus%201000' },
+    { n: 'Arcane Portals', rtp: '96.09%', b: '', img: IMG + 'vs20magic.png', u: C + 'Arcane%20Portals' },
+    { n: 'Golden Year', rtp: '97.02%', b: '', img: IMG + 'vs20goldyear.png', u: C + 'Golden%20Year' },
+    { n: 'Clash Cash', rtp: '96.14%', b: '', img: IMG + 'vs20clash.png', u: C + 'Clash%20Cash' },
+    { n: 'Jacks Crypt', rtp: '95.99%', b: '', img: IMG + 'vs20pumpkin.png', u: C + 'Jacks%20Crypt' },
+    { n: 'Magical Mine', rtp: '94.6%', b: '', img: IMG + 'vs20goldrush.png', u: C + 'Magical%20Mine' },
+    { n: 'Reel Big Catch', rtp: '96.3%', b: '', img: IMG + 'vs10bbbonanza.png', u: C + 'Reel%20Big%20Catch' },
+    { n: 'Left 4 Cash', rtp: '96.07%', b: '', img: IMG + 'vs20zombie.png', u: C + 'Left%204%20Cash' },
+    { n: 'Piece Of Cash', rtp: '96%', b: '', img: IMG + 'vs20sweet.png', u: C + 'Piece%20Of%20Cash' },
+    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20fruitswx.png', u: C + 'Candy%20Fiesta%201000' },
+    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20sugarrushx.png', u: C + 'Sugar%20Fiesta%201000' },
+    { n: 'Dragon Quest', rtp: '96.4%', b: '', img: IMG + 'vs20drgbless.png', u: C + 'Dragon%20Quest' },
+    { n: 'Samurai Clash', rtp: '96.31%', b: '', img: IMG + 'vs20samurai.png', u: C + 'Samurai%20Clash' },
+    { n: 'Deadliest Sea', rtp: '96.4%', b: '', img: IMG + 'vs10bbbonanza.png', u: C + 'Deadliest%20Sea' },
+    { n: 'Wizards Academy', rtp: '94.6%', b: '', img: IMG + 'vs20wizard.png', u: C + 'Wizards%20Academy' },
+    { n: 'Torture Block', rtp: '96.54%', b: '', img: IMG + 'vs20wildwest.png', u: C + 'Torture%20Block' },
+    { n: 'John Wild', rtp: '96.3%', b: '', img: IMG + 'vs10johnhunter.png', u: C + 'John%20Wild' },
+    { n: 'Bear Blast', rtp: '95.43%', b: '', img: IMG + 'vs20bear.png', u: C + 'Bear%20Blast' },
+    { n: 'Bear Smash 15000X', rtp: '99%', b: '', img: IMG + 'vs20bearx.png', u: C + 'Bear%20Smash%2015000X' },
+    { n: 'Run Away! Zombies', rtp: '96.3%', b: '', img: IMG + 'vs20zombie.png', u: C + 'Run%20Away%21%20Zombies' },
+    { n: 'WUKONG', rtp: '95.98%', b: '', img: IMG + 'vs25kingdom.png', u: C + 'WUKONG' },
+    { n: 'NeZha', rtp: '97.29%', b: '', img: IMG + 'vs20nezha.png', u: C + 'NeZha' },
+    { n: 'Symbiote', rtp: '97.31%', b: '', img: IMG + 'vs20symbiote.png', u: C + 'Symbiote' },
+    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: '', img: IMG + 'vs20ghost.png', u: C + 'Ghost%20Boo-nanza' },
+    { n: 'Cyberpunk XXII', rtp: '97.08%', b: '', img: IMG + 'vs20cyber.png', u: C + 'Cyberpunk%20XXII' }
   ];
 
   function setTab(prov) {
@@ -189,7 +191,7 @@
     document.getElementById('btn-tesla').className = !isC ? 'tab-btn active' : 'tab-btn';
 
     var list = isC ? crocoList : teslaList;
-        var feat = list.slice(0, 1).pop();
+    var feat = list.slice(0, 1).pop();
     var fBox = document.getElementById('featured-box');
     if (feat && feat.feat) {
       fBox.innerHTML = '<div class="feat-card"><div class="feat-img" style="background-image:url(' + feat.img + '),linear-gradient(135deg,#064e3b,#d97706);"><div class="feat-info"><div><div style="font-size:19px;font-weight:900;">' + feat.n + '</div><div style="font-size:11px;color:#cbd5e1;">Game provider: ' + prov + '</div></div><div class="rtp" style="margin:0;">RTP: ' + feat.rtp + '</div></div></div><div class="feat-btns"><button class="b-demo" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">🧪 تجريبي</button><button class="b-play" onclick="openGame(\'' + feat.n + '\', \'' + feat.u + '\')">العب ▶</button></div></div>';
@@ -198,7 +200,7 @@
     var grid = document.getElementById('games-grid');
     var html = '';
     for (var i = 0; i < list.length; i++) {
-      var g = list[i];
+      var g = list.slice(i, i + 1).pop();
       if (g.feat) continue;
       var bdgHtml = '';
       if (g.b) {
@@ -213,11 +215,12 @@
     grid.innerHTML = html;
   }
 
-    function openGame(title, url) {
-    document.getElementById('m-title').innerText = title;
-    var f = document.getElementById('game-frame');
-    f.src = url;
-    document.getElementById('modal').style.display = 'flex';
+  function openGame(title, url) {
+    if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
+      window.Telegram.WebApp.openLink(url);
+      return;
+    }
+    window.open(url, '_blank');
   }
 
   function closeGame() {
