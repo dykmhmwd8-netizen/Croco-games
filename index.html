@@ -112,11 +112,13 @@
     sIdx = (sIdx + 1) % 3;
   }, 3500);
 
-  var C = 'https://crocogaming.com';
-  var SL = 'https://slotslaunch.com';
-  var SP = 'https://slotslaunch.com';
-  var PS = 'https://slotslaunch.com';
-  var IMG = 'https://pragmaticplay.net';
+  var s = String.fromCharCode(47);
+  var H = 'https:' + s + s;
+  var C = H + '://crocogaming.com' + s + 'games' + s + 'croco' + s;
+  var SL = H + 'slotslaunch.com' + s + 'pragmatic-play' + s;
+  var SP = H + 'slotslaunch.com' + s + 'spribe' + s;
+  var PS = H + 'slotslaunch.com' + s + 'pascal-gaming' + s;
+  var IMG = H + 'demogamesfree.pragmaticplay.net' + s + 'gs2c' + s + 'common' + s + 'images' + s + 'games' + s + '200x200' + s;
 
   var teslaList = [
     { n: 'Sweet Bonanza', rtp: '96%', b: '', img: IMG + 'vs20fruitsw.png', u: SL + 'sweet-bonanza', feat: true },
