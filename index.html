@@ -3,207 +3,193 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Dark Gaming</title>
+<title>Dark Spin - SYP</title>
 <script src="https://telegram.org"></script>
 <style>
-  :root { --accent: #10b981; --glow: rgba(16,185,129,0.35); --bg: #0b0e11; --card: #151a21; }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; text-decoration: none; }
-  body { background: var(--bg); color: #fff; padding-bottom: 25px; overflow-x: hidden; }
-  .header { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #12161c; border-bottom: 1px solid #1f2630; position: sticky; top: 0; z-index: 50; }
-  .bal-box { background: #1a2029; border: 1px solid #2b3442; padding: 6px 14px; border-radius: 20px; font-weight: bold; color: #facc15; font-size: 14px; display: flex; align-items: center; gap: 5px; }
-  .user-box { display: flex; align-items: center; gap: 8px; text-align: left; }
-  .avatar { width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: bold; background: #1a2029; color: var(--accent); }
-  .slider { position: relative; margin: 12px 14px; border-radius: 16px; overflow: hidden; height: 140px; border: 1px solid #252d38; }
-  .slide { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 15px; opacity: 0; transition: opacity 0.6s; }
-  .slide.active { opacity: 1; }
-  .dots { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; z-index: 5; }
-  .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.4); }
-  .dot.active { width: 18px; border-radius: 4px; background: #facc15; }
-  .tabs { display: flex; gap: 10px; padding: 6px 14px 12px; position: sticky; top: 57px; background: rgba(11,14,17,0.92); backdrop-filter: blur(8px); z-index: 40; }
-  .tab-btn { flex: 1; padding: 11px; border-radius: 25px; border: 1px solid #262e38; background: #151a21; color: #9ca3af; font-weight: bold; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; }
-  .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); box-shadow: 0 0 15px var(--glow); }
-  .feat-card { margin: 0 14px 14px; background: var(--card); border-radius: 16px; border: 1px solid #262f3b; overflow: hidden; }
-  .feat-img { height: 150px; background-size: cover; background-position: center; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; }
-  .feat-img::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, #151a21 5%, transparent 75%); }
-  .feat-info { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: flex-end; }
-  .feat-btns { display: flex; gap: 8px; padding: 10px 12px 12px; }
-  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 14px; }
-  .card { background: var(--card); border-radius: 15px; overflow: hidden; border: 1px solid #222933; display: flex; flex-direction: column; position: relative; }
-  .p-wrap { position: relative; width: 100%; height: 135px; overflow: hidden; }
-  .poster { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .badges { position: absolute; top: 7px; left: 7px; display: flex; gap: 4px; z-index: 3; }
-  .bdg { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 6px; color: #fff; background: #dc2626; }
-  .b-new { background: #0284c7; }
-  .b-old { background: #b45309; }
-  .b-bon { background: #7c3aed; }
-  .c-body { padding: 10px 8px; text-align: center; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .g-title { font-size: 14px; font-weight: bold; color: #fff; margin-bottom: 3px; }
-  .g-prov { font-size: 11px; color: #8b95a5; margin-bottom: 7px; }
-  .rtp { display: inline-block; background: #19212c; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: bold; padding: 2px 9px; border-radius: 6px; margin-bottom: 10px; }
-  .btns { display: flex; gap: 6px; }
-  .b-demo { flex: 1; background: #232a35; color: #d1d5db; border: 1px solid #323b49; padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: bold; display: flex; align-items: center; justify-content: center; }
-  .b-play { flex: 1; background: var(--accent); color: #000; font-weight: 900; border: none; padding: 8px 4px; border-radius: 9px; font-size: 12px; display: flex; align-items: center; justify-content: center; }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+  body { background: #0a0b10; color: #fff; padding-bottom: 40px; user-select: none; }
+  .header { background: linear-gradient(180deg, #161824 0%, #0a0b10 100%); padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2a2d3d; position: sticky; top: 0; z-index: 100; }
+  .logo { font-size: 20px; font-weight: 900; color: #ffd700; text-shadow: 0 0 10px rgba(255,215,0,0.4); }
+  .bal-box { background: #1e2130; border: 1px solid #ffd700; padding: 6px 12px; border-radius: 20px; font-weight: bold; font-size: 14px; color: #ffd700; }
+  .jackpot-banner { margin: 15px; background: linear-gradient(45deg, #2b1d00, #5c3d00, #2b1d00); border: 2px solid #ffd700; border-radius: 15px; padding: 15px; text-align: center; box-shadow: 0 0 20px rgba(255,215,0,0.2); }
+  .jp-title { font-size: 13px; color: #ffea75; letter-spacing: 1px; margin-bottom: 5px; font-weight: bold; }
+  .jp-val { font-size: 28px; font-weight: 900; color: #fff; text-shadow: 0 0 15px #ffd700; }
+  .tabs { display: flex; gap: 8px; padding: 0 15px; margin-bottom: 15px; }
+  .tab { flex: 1; padding: 10px; background: #161824; border: 1px solid #2a2d3d; border-radius: 10px; text-align: center; font-weight: bold; font-size: 13px; cursor: pointer; color: #aaa; }
+  .tab.active { background: #ffd700; color: #000; border-color: #ffd700; }
+  .card { background: #141622; border: 1px solid #26293a; border-radius: 16px; margin: 0 15px 15px; padding: 18px; text-align: center; }
+  .reels { display: flex; justify-content: center; gap: 10px; margin: 15px 0; }
+  .reel { width: 80px; height: 85px; background: #0a0b10; border: 2px solid #ffd700; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 40px; box-shadow: inset 0 0 12px rgba(0,0,0,0.8); }
+  .controls { display: flex; justify-content: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .bet-btn { background: #1e2130; color: #fff; border: 1px solid #3a3f58; padding: 6px 12px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  .bet-btn.sel { border-color: #ffd700; background: #332b00; color: #ffd700; }
+  .spin-btn { width: 100%; padding: 14px; background: linear-gradient(90deg, #ffb700, #ffd700); color: #000; font-size: 18px; font-weight: 900; border: none; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 15px rgba(255,215,0,0.3); }
+  .spin-btn:disabled { opacity: 0.5; }
+  .msg { margin-top: 10px; font-size: 14px; font-weight: bold; min-height: 20px; color: #4ade80; }
+  .official-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .off-item { background: #1c1f2e; border: 1px solid #2f344d; border-radius: 12px; padding: 15px 10px; text-align: center; cursor: pointer; }
 </style>
 </head>
 <body>
 <div class="header">
-  <div class="bal-box">💰 <span id="u-bal">0</span> ل.س</div>
-  <div class="user-box">
-    <div>
-      <div id="u-name" style="font-size:13px;font-weight:bold;">Dark Player</div>
-      <div id="u-id" style="font-size:11px;color:#9ca3af;">#000000</div>
-    </div>
-    <div class="avatar" id="u-av">D</div>
-  </div>
+  <div class="logo">🎰 DARK SPIN</div>
+  <div class="bal-box">الرصيد: <span id="balDisplay">0</span> ل.س</div>
 </div>
 
-<div class="slider">
-  <div class="slide active" style="background:linear-gradient(135deg,#0f172a,#1e3a8a,#064e3b);">
-    <div style="font-size:26px;font-weight:900;color:#facc15;">10% • 10% • 10%</div>
-    <div style="font-size:13px;color:#e2e8f0;margin-top:4px;">بونص شحن • إحالات الأصدقاء • استرداد 3 صباحاً</div>
-  </div>
-  <div class="slide" style="background:linear-gradient(135deg,#831843,#db2777,#f472b6);">
-    <div style="font-size:24px;font-weight:900;color:#fff;">SWEET BONANZA</div>
-    <div style="font-size:12px;color:#fce7f3;margin-top:4px;">مضاعفات تصل إلى 100x في كل لفة</div>
-  </div>
-  <div class="slide" style="background:linear-gradient(135deg,#4c1d95,#7c3aed,#d97706);">
-    <div style="font-size:24px;font-weight:900;color:#fde047;">GOLDEN TREE</div>
-    <div style="font-size:12px;color:#fef3c7;margin-top:4px;">اربح الجائزة الكبرى مع شجرة الذهب</div>
-  </div>
-  <div class="dots">
-    <div class="dot active" id="d0"></div>
-    <div class="dot" id="d1"></div>
-    <div class="dot" id="d2"></div>
-  </div>
+<div class="jackpot-banner">
+  <div class="jp-title">🏆 الجائزة الكبرى (GRAND JACKPOT) 🏆</div>
+  <div class="jp-val"><span id="jpDisplay">250,000</span> ل.س</div>
 </div>
 
 <div class="tabs">
-  <button class="tab-btn active" id="btn-croco" onclick="setTab('Croco')">Croco <span style="color:#10b981;">●</span></button>
-  <button class="tab-btn" id="btn-tesla" onclick="setTab('Tesla')">Tesla <span style="color:#f59e0b;">●</span></button>
+  <div class="tab active" onclick="showTab('slots', this)">🎰 سلوتس جاكبوت</div>
+  <div class="tab" onclick="showTab('tree', this)">🌳 Golden Tree</div>
+  <div class="tab" onclick="showTab('official', this)">🌐 ألعاب عالمية</div>
 </div>
 
-<div id="featured-box"></div>
-<div class="grid" id="games-grid"></div>
+<div id="sec-slots" class="card">
+  <h3 style="color:#ffd700;">👑 سلوتس الكنز والجاكبوت</h3>
+  <p style="font-size:12px;color:#999;margin-top:4px;">طابق 3 رموز للربح، و 3 تيجان 👑 للفوز بالجاكبوت!</p>
+  <div class="reels">
+    <div class="reel" id="r1">🍒</div>
+    <div class="reel" id="r2">💎</div>
+    <div class="reel" id="r3">👑</div>
+  </div>
+  <div class="controls" id="slotBets">
+    <button class="bet-btn sel" onclick="setBet('slot', 50, this)">50 ل.س</button>
+    <button class="bet-btn" onclick="setBet('slot', 100, this)">100 ل.س</button>
+    <button class="bet-btn" onclick="setBet('slot', 250, this)">250 ل.س</button>
+    <button class="bet-btn" onclick="setBet('slot', 500, this)">500 ل.س</button>
+    <button class="bet-btn" onclick="setBet('slot', 1000, this)">1000 ل.س</button>
+  </div>
+  <button class="spin-btn" id="btnSlot" onclick="playSlot()">⚡ لف سريع (TURBO SPIN)</button>
+  <div class="msg" id="msgSlot"></div>
+</div>
+<div id="sec-tree" class="card" style="display:none;">
+  <h3 style="color:#ffd700;">🌳 الشجرة الذهبية (Golden Tree)</h3>
+  <p style="font-size:12px;color:#999;margin-top:4px;">هزّ الشجرة الذهبية واجمع العملات والمضاعفات حتى x50!</p>
+  <div style="font-size:85px;margin:15px 0;" id="treeIcon">🌳</div>
+  <div class="controls" id="treeBets">
+    <button class="bet-btn sel" onclick="setBet('tree', 50, this)">50 ل.س</button>
+    <button class="bet-btn" onclick="setBet('tree', 100, this)">100 ل.س</button>
+    <button class="bet-btn" onclick="setBet('tree', 250, this)">250 ل.س</button>
+    <button class="bet-btn" onclick="setBet('tree', 500, this)">500 ل.س</button>
+    <button class="bet-btn" onclick="setBet('tree', 1000, this)">1000 ل.س</button>
+  </div>
+  <button class="spin-btn" id="btnTree" onclick="playTree()">🪙 هز الشجرة الذهبية</button>
+  <div class="msg" id="msgTree"></div>
+</div>
+
+<div id="sec-official" class="card" style="display:none;">
+  <h3 style="color:#ffd700;">🌐 الألعاب العالمية الرسمية</h3>
+  <p style="font-size:12px;color:#999;margin-top:4px;">تعمل من سيرفرات الشركات الرسمية مباشرة (لعب حر)</p>
+  <div class="official-grid">
+    <div class="off-item" onclick="openGame('https://pragmaticplay.net')">
+      <div style="font-size:32px;">⚡</div>
+      <div style="font-weight:bold;margin-top:6px;font-size:13px;">Gates of Olympus</div>
+    </div>
+    <div class="off-item" onclick="openGame('https://pragmaticplay.net')">
+      <div style="font-size:32px;">🍭</div>
+      <div style="font-weight:bold;margin-top:6px;font-size:13px;">Sweet Bonanza</div>
+    </div>
+    <div class="off-item" onclick="openGame('https://pragmaticplay.net')">
+      <div style="font-size:32px;">🐶</div>
+      <div style="font-weight:bold;margin-top:6px;font-size:13px;">The Dog House</div>
+    </div>
+    <div class="off-item" onclick="openGame('https://pragmaticplay.net')">
+      <div style="font-size:32px;">🎣</div>
+      <div style="font-weight:bold;margin-top:6px;font-size:13px;">Big Bass Bonanza</div>
+    </div>
+  </div>
+</div>
 <script>
-  try {
-    var tg = window.Telegram.WebApp;
-    tg.expand();
-    var user = tg.initDataUnsafe && tg.initDataUnsafe.user;
-    if (user) {
-      document.getElementById('u-name').innerText = user.first_name || 'Dark Player';
-      document.getElementById('u-av').innerText = (user.first_name || 'D').charAt(0).toUpperCase();
-    }
-  } catch (e) {}
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { tg.ready(); tg.expand(); }
 
-  var params = new URLSearchParams(window.location.search);
-  var bal = params.get('bal') || '0';
-  var uid = params.get('uid') || '000000';
-  document.getElementById('u-bal').innerText = bal;
-  document.getElementById('u-id').innerText = '#' + uid;
+  const params = new URLSearchParams(window.location.search);
+  let bal = parseFloat(params.get('bal')) || 0;
+  let jp = 250000;
+  let bets = { slot: 50, tree: 50 };
 
-  var sIdx = 0;
-  setInterval(function() {
-    var slides = document.querySelectorAll('.slide');
-    var dots = document.querySelectorAll('.dot');
-    for (var i = 0; i < slides.length; i++) {
-      slides[i].classList.toggle('active', i === sIdx);
-      dots[i].classList.toggle('active', i === sIdx);
-    }
-    sIdx = (sIdx + 1) % 3;
-  }, 3500);
+  function updateUI() {
+    document.getElementById('balDisplay').innerText = Math.floor(bal).toLocaleString();
+    document.getElementById('jpDisplay').innerText = Math.floor(jp).toLocaleString();
+  }
+  updateUI();
 
-  var s = String.fromCharCode(47);
-  var H = 'https:' + s + s;
-  var C = H + '://crocogaming.com' + s + 'games' + s + 'croco' + s;
-  var SL = H + 'slotslaunch.com' + s + 'pragmatic-play' + s;
-  var SP = H + 'slotslaunch.com' + s + 'spribe' + s;
-  var PS = H + 'slotslaunch.com' + s + 'pascal-gaming' + s;
-  var IMG = H + 'demogamesfree.pragmaticplay.net' + s + 'gs2c' + s + 'common' + s + 'images' + s + 'games' + s + '200x200' + s;
+  setInterval(() => { jp += Math.floor(Math.random() * 15) + 5; updateUI(); }, 2500);
 
-  var teslaList = [
-    { n: 'Sweet Bonanza', rtp: '96%', b: '', img: IMG + 'vs20fruitsw.png', u: SL + 'sweet-bonanza', feat: true },
-    { n: 'Burning Hot', rtp: '96.45%', b: 'OLD BUT GOLD', img: IMG + 'vs5hotburn.png', u: SL + 'hot-to-burn' },
-    { n: 'Swirly Spin', rtp: '97.25%', b: 'OLD BUT GOLD', img: IMG + 'vs20swirly.png', u: SL + 'fruit-party' },
-    { n: 'Crystal', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20starlight.png', u: SL + 'starlight-princess' },
-    { n: 'Uncrossable Rush', rtp: '96.00%', b: '', img: IMG + 'vs20chickdrop.png', u: SP + 'mines' },
-    { n: 'Gates of Olympus', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20olympgate.png', u: SL + 'gates-of-olympus' },
-    { n: 'Sugar Rush', rtp: '96.50%', b: 'HOT', img: IMG + 'vs20sugarrush.png', u: SL + 'sugar-rush' },
-    { n: 'Golden Tree', rtp: '98.14%', b: '', img: IMG + 'vs20goldtree.png', u: PS + 'golden-tree' },
-    { n: 'Aviator', rtp: '97.00%', b: '', img: IMG + 'vs20aviat.png', u: SP + 'aviator', noDemo: true },
-    { n: 'Golden Tree Buy Bonus 20K', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: PS + 'golden-tree', noRtp: true },
-    { n: 'Golden Tree Buy Bonus', rtp: '98.14%', b: 'BONUS', img: IMG + 'vs20goldtree.png', u: PS + 'golden-tree', noRtp: true }
-  ];
-  var crocoList = [
-    { n: 'Gold of Olympus', rtp: '96.02%', b: '', img: IMG + 'vs20olympx.png', u: C + 'Gold%20of%20Olympus', feat: true },
-    { n: 'Chop Chop', rtp: '96.50%', b: 'NEW', img: IMG + 'vs20chickdrop.png', u: C + 'Chop%20Chop' },
-    { n: 'Pinball Striker 20000x', rtp: '96.40%', b: 'NEW', img: IMG + 'vs20starlight.png', u: C + 'Pinball%20Striker%2020000x' },
-    { n: 'Tim & Larry', rtp: '96.91%', b: '', img: IMG + 'vs20catfather.png', u: C + 'Tim%20%26%20Larry' },
-    { n: 'Ganesha Golden Wheel', rtp: '96.72%', b: 'NEW', img: IMG + 'vs20ganesha.png', u: C + 'Ganesha%20Golden%20Wheel' },
-    { n: 'Cursed Clown', rtp: '97.08%', b: '', img: IMG + 'vs20clown.png', u: C + 'Cursed%20Clown' },
-    { n: 'Super Waldo', rtp: '96.99%', b: '', img: IMG + 'vs20superx.png', u: C + 'Super%20Waldo' },
-    { n: 'StarShine Princess', rtp: '95.97%', b: '', img: IMG + 'vs20starlightx.png', u: C + 'StarShine%20Princess' },
-    { n: 'Rhino Robbery', rtp: '96.73%', b: '', img: IMG + 'vs20rhino.png', u: C + 'Rhino%20Robbery' },
-    { n: 'Star Wins', rtp: '96.28%', b: '', img: IMG + 'vs20starz.png', u: C + 'Star%20Wins' },
-    { n: 'Sea of Olympus 1000', rtp: '96%', b: '', img: IMG + 'vs20olympx.png', u: C + 'Sea%20of%20Olympus%201000' },
-    { n: 'Arcane Portals', rtp: '96.09%', b: '', img: IMG + 'vs20magic.png', u: C + 'Arcane%20Portals' },
-    { n: 'Golden Year', rtp: '97.02%', b: '', img: IMG + 'vs20goldyear.png', u: C + 'Golden%20Year' },
-    { n: 'Clash Cash', rtp: '96.14%', b: '', img: IMG + 'vs20clash.png', u: C + 'Clash%20Cash' },
-    { n: 'Jacks Crypt', rtp: '95.99%', b: '', img: IMG + 'vs20pumpkin.png', u: C + 'Jacks%20Crypt' },
-    { n: 'Magical Mine', rtp: '94.6%', b: '', img: IMG + 'vs20goldrush.png', u: C + 'Magical%20Mine' },
-    { n: 'Reel Big Catch', rtp: '96.3%', b: '', img: IMG + 'vs10bbbonanza.png', u: C + 'Reel%20Big%20Catch' },
-    { n: 'Left 4 Cash', rtp: '96.07%', b: '', img: IMG + 'vs20zombie.png', u: C + 'Left%204%20Cash' },
-    { n: 'Piece Of Cash', rtp: '96%', b: '', img: IMG + 'vs20sweet.png', u: C + 'Piece%20Of%20Cash' },
-    { n: 'Candy Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20fruitswx.png', u: C + 'Candy%20Fiesta%201000' },
-    { n: 'Sugar Fiesta 1000', rtp: '96.53%', b: '', img: IMG + 'vs20sugarrushx.png', u: C + 'Sugar%20Fiesta%201000' },
-    { n: 'Dragon Quest', rtp: '96.4%', b: '', img: IMG + 'vs20drgbless.png', u: C + 'Dragon%20Quest' },
-    { n: 'Samurai Clash', rtp: '96.31%', b: '', img: IMG + 'vs20samurai.png', u: C + 'Samurai%20Clash' },
-    { n: 'Deadliest Sea', rtp: '96.4%', b: '', img: IMG + 'vs10bbbonanza.png', u: C + 'Deadliest%20Sea' },
-    { n: 'Wizards Academy', rtp: '94.6%', b: '', img: IMG + 'vs20wizard.png', u: C + 'Wizards%20Academy' },
-    { n: 'Torture Block', rtp: '96.54%', b: '', img: IMG + 'vs20wildwest.png', u: C + 'Torture%20Block' },
-    { n: 'John Wild', rtp: '96.3%', b: '', img: IMG + 'vs10johnhunter.png', u: C + 'John%20Wild' },
-    { n: 'Bear Blast', rtp: '95.43%', b: '', img: IMG + 'vs20bear.png', u: C + 'Bear%20Blast' },
-    { n: 'Bear Smash 15000X', rtp: '99%', b: '', img: IMG + 'vs20bearx.png', u: C + 'Bear%20Smash%2015000X' },
-    { n: 'Run Away! Zombies', rtp: '96.3%', b: '', img: IMG + 'vs20zombie.png', u: C + 'Run%20Away%21%20Zombies' },
-    { n: 'WUKONG', rtp: '95.98%', b: '', img: IMG + 'vs25kingdom.png', u: C + 'WUKONG' },
-    { n: 'NeZha', rtp: '97.29%', b: '', img: IMG + 'vs20nezha.png', u: C + 'NeZha' },
-    { n: 'Symbiote', rtp: '97.31%', b: '', img: IMG + 'vs20symbiote.png', u: C + 'Symbiote' },
-    { n: 'Ghost Boo-nanza', rtp: '97.37%', b: '', img: IMG + 'vs20ghost.png', u: C + 'Ghost%20Boo-nanza' },
-    { n: 'Cyberpunk XXII', rtp: '97.08%', b: '', img: IMG + 'vs20cyber.png', u: C + 'Cyberpunk%20XXII' }
-  ];
-
-  function setTab(prov) {
-    var isC = prov === 'Croco';
-    document.documentElement.style.setProperty('--accent', isC ? '#10b981' : '#f59e0b');
-    document.documentElement.style.setProperty('--glow', isC ? 'rgba(16,185,129,0.35)' : 'rgba(245,158,11,0.35)');
-    document.getElementById('btn-croco').className = isC ? 'tab-btn active' : 'tab-btn';
-    document.getElementById('btn-tesla').className = !isC ? 'tab-btn active' : 'tab-btn';
-
-    var list = isC ? crocoList : teslaList;
-    var feat = list.slice(0, 1).pop();
-    var fBox = document.getElementById('featured-box');
-    if (feat && feat.feat) {
-      fBox.innerHTML = '<div class="feat-card"><div class="feat-img" style="background-image:url(' + feat.img + '),linear-gradient(135deg,#064e3b,#d97706);"><div class="feat-info"><div><div style="font-size:19px;font-weight:900;">' + feat.n + '</div><div style="font-size:11px;color:#cbd5e1;">Game provider: ' + prov + '</div></div><div class="rtp" style="margin:0;">RTP: ' + feat.rtp + '</div></div></div><div class="feat-btns"><a class="b-demo" href="' + feat.u + '" target="_blank">🧪 تجريبي</a><a class="b-play" href="' + feat.u + '" target="_blank">العب ▶</a></div></div>';
-    } else { fBox.innerHTML = ''; }
-
-    var grid = document.getElementById('games-grid');
-    var html = '';
-    for (var i = 0; i < list.length; i++) {
-      var g = list.slice(i, i + 1).pop();
-      if (g.feat) continue;
-      var bdgHtml = '';
-      if (g.b) {
-        var bCls = g.b === 'NEW' ? 'b-new' : (g.b === 'BONUS' ? 'b-bon' : (g.b === 'OLD BUT GOLD' ? 'b-old' : ''));
-        bdgHtml = '<div class="badges"><span class="bdg ' + bCls + '">' + g.b + '</span></div>';
-      }
-      var rtpHtml = g.noRtp ? '' : '<div class="rtp">RTP: ' + g.rtp + '</div>';
-      var demoBtn = g.noDemo ? '' : '<a class="b-demo" href="' + g.u + '" target="_blank">🧪 تجريبي</a>';
-      var bgGrad = isC ? '#064e3b,#10b981' : '#78350f,#f59e0b';
-      html += '<div class="card"><div class="p-wrap" style="background:linear-gradient(135deg,' + bgGrad + ');">' + bdgHtml + '<img class="poster" src="' + g.img + '" onerror="this.remove()"><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-weight:900;font-size:16px;text-shadow:0 2px 8px #000;pointer-events:none;">' + g.n + '</div></div><div class="c-body"><div><div class="g-title">' + g.n + '</div><div class="g-prov">Game provider: ' + prov + '</div>' + rtpHtml + '</div><div class="btns">' + demoBtn + '<a class="b-play" href="' + g.u + '" target="_blank">العب ▶</a></div></div></div>';
-    }
-    grid.innerHTML = html;
+  function showTab(name, el) {
+    ['slots', 'tree', 'official'].forEach(t => document.getElementById('sec-' + t).style.display = 'none');
+    document.getElementById('sec-' + name).style.display = 'block';
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
   }
 
-  setTab('Croco');
+  function setBet(game, val, btn) {
+    bets[game] = val;
+    btn.parentElement.querySelectorAll('.bet-btn').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+  }
+
+  function playSlot() {
+    let b = bets.slot;
+    let msg = document.getElementById('msgSlot');
+    if (bal < b) { msg.style.color = '#f87171'; msg.innerText = '⚠️ رصيدك غير كافٍ! اشحن من البوت'; return; }
+    bal -= b; jp += Math.floor(b * 0.2); updateUI();
+    let btn = document.getElementById('btnSlot'); btn.disabled = true;
+    msg.style.color = '#ffd700'; msg.innerText = '⚡ جاري اللف السريع...';
+    const syms = ['🍒', '🍋', '🍇', '💎', '🔔', '7️⃣', '👑'];
+    let t = setInterval(() => {
+      document.getElementById('r1').innerText = syms[Math.floor(Math.random() * syms.length)];
+      document.getElementById('r2').innerText = syms[Math.floor(Math.random() * syms.length)];
+      document.getElementById('r3').innerText = syms[Math.floor(Math.random() * syms.length)];
+    }, 60);
+    setTimeout(() => {
+      clearInterval(t); btn.disabled = false;
+      let winRoll = Math.random();
+      let s1, s2, s3;
+      if (winRoll < 0.005) {
+        s1 = s2 = s3 = '👑'; bal += jp;
+        msg.style.color = '#ffd700'; msg.innerText = '🏆 مبرووووك! فزت بالجاكبوت: ' + jp + ' ل.س!'; jp = 250000;
+      } else if (winRoll < 0.35) {
+        let pick = syms[Math.floor(Math.random() * (syms.length - 1))];
+        s1 = s2 = s3 = pick; let mult = pick === '7️⃣' ? 10 : (pick === '💎' ? 5 : 2.5);
+        let winAmt = Math.floor(b * mult); bal += winAmt;
+        msg.style.color = '#4ade80'; msg.innerText = '🎉 ربحت ' + winAmt + ' ل.س!';
+      } else {
+        s1 = syms[0]; s2 = syms[2]; s3 = syms[4];
+        msg.style.color = '#9ca3af'; msg.innerText = 'حظاً أوفر في اللفة القادمة!';
+      }
+      document.getElementById('r1').innerText = s1; document.getElementById('r2').innerText = s2; document.getElementById('r3').innerText = s3;
+      updateUI();
+    }, 550);
+  }
+
+  function playTree() {
+    let b = bets.tree;
+    let msg = document.getElementById('msgTree');
+    if (bal < b) { msg.style.color = '#f87171'; msg.innerText = '⚠️ رصيدك غير كافٍ! اشحن من البوت'; return; }
+    bal -= b; updateUI();
+    let btn = document.getElementById('btnTree'); btn.disabled = true;
+    let icon = document.getElementById('treeIcon'); icon.innerText = '✨🌳✨';
+    msg.style.color = '#ffd700'; msg.innerText = '🪙 تتساقط العملات الذهبية...';
+    setTimeout(() => {
+      btn.disabled = false; icon.innerText = '🌳';
+      let r = Math.random();
+      if (r < 0.38) {
+        let mults = [1.5, 2, 3, 5, 10, 25];
+        let m = mults[Math.floor(Math.random() * (r < 0.05 ? 6 : 3))];
+        let winAmt = Math.floor(b * m); bal += winAmt;
+        msg.style.color = '#4ade80'; msg.innerText = '🪙 سقطت عملة ذهبية x' + m + '! ربحت ' + winAmt + ' ل.س';
+      } else {
+        msg.style.color = '#9ca3af'; msg.innerText = '🍂 لم تسقط عملات ذهبية هذه المرة';
+      }
+      updateUI();
+    }, 500);
+  }
+
+  function openGame(url) { window.location.href = url; }
 </script>
 </body>
 </html>
